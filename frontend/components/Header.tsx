@@ -53,6 +53,7 @@ export default function Header() {
         <Link href="/events">Events</Link>
         <Link href="/opportunities">Opportunities</Link>
         <Link href="/gallery">Gallery</Link>
+        <Link href="/contact">Contact</Link>
       </nav>
       <div className="nav__actions">
         <Button variant="pink" className="nav__cta" href="/#join">

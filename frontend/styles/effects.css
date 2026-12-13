@@ -883,6 +883,15 @@ a {
   }
 }
 
+@media (max-width: 1020px) {
+  .nav__links {
+    display: none;
+  }
+  .menu-btn {
+    display: flex;
+  }
+}
+
 @media (max-width: 860px) {
   .nav {
     gap: 10px;
