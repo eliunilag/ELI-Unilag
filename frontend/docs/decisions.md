@@ -1,5 +1,11 @@
 # Decisions log
 
+- **Contact typography now uses the shared site fonts.** The page previously loaded Bricolage
+  Grotesque and DM Sans, which made it feel separate from Home, About and Gallery. It now uses
+  the shared `--display` and `--text` tokens while retaining its page-specific colors/layout.
+- **Events typography now uses the shared site fonts too.** It previously loaded the same
+  Bricolage/DM Sans pair as Contact, so both routes now follow Home, About and Gallery.
+
 - **Homepage and navigation simplify destinations.** Programmes and events share the `/events`
   destination, and the old `/programs` path permanently redirects there. Gallery replaces
   Programmes in the header and home hub; mobile and footer links now use `/contact`.
