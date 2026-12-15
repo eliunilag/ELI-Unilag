@@ -13,7 +13,7 @@
   --cp-butter: #f2c14e;
   --cp-butter-light: #ffe9a8;
 
-  font-family: "DM Sans", var(--text);
+  font-family: var(--text);
   color: var(--cp-plum);
   background-color: var(--cp-cream);
   background-image: linear-gradient(var(--cp-grid-line) 1px, transparent 1px),
@@ -24,11 +24,11 @@
 .contact-page h1,
 .contact-page h2,
 .contact-page h3 {
-  font-family: "Bricolage Grotesque", var(--display);
+  font-family: var(--display);
 }
 
 .contact-page .btn {
-  font-family: "DM Sans", var(--text);
+  font-family: var(--text);
 }
 
 /* ---------- Hero (intro + form card) ---------- */

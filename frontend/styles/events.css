@@ -15,7 +15,7 @@
   --ev-butter-light: #ffe9a8;
   --ev-lilac: #b9a6e8;
 
-  font-family: "DM Sans", var(--text);
+  font-family: var(--text);
   color: var(--ev-plum);
   background-color: var(--ev-cream);
   background-image: linear-gradient(var(--ev-grid-line) 1px, transparent 1px),
@@ -26,11 +26,11 @@
 .events-page h1,
 .events-page h2,
 .events-page h3 {
-  font-family: "Bricolage Grotesque", var(--display);
+  font-family: var(--display);
 }
 
 .events-page .btn {
-  font-family: "DM Sans", var(--text);
+  font-family: var(--text);
 }
 
 /* ---------- Hero ---------- */

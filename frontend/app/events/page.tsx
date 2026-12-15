@@ -28,17 +28,6 @@ export default async function EventsPage() {
 
   return (
     <div className="events-page">
-      {/* This page's own font pair (Bricolage Grotesque / DM Sans), distinct from
-          the site's shared Nightly/Space Grotesk — loaded the same way the root
-          layout loads its fonts (a plain <link>, not next/font). The root layout
-          already preconnects to fonts.googleapis.com/fonts.gstatic.com. */}
-      {/* eslint-disable-next-line @next/next/no-page-custom-font -- intentional:
-          this font pair is scoped to this one page, not shared site-wide, so it
-          belongs here rather than in a layout. */}
-      <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;600&display=swap"
-        rel="stylesheet"
-      />
       <Section id="events-hero" ariaLabelledBy="events-hero-heading">
         {process.env.NODE_ENV !== "production" && usedFallback && (
           <p className="ev-dev-notice">
