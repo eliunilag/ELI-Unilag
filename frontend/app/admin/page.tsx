@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
-import PagePlaceholder from "@/components/PagePlaceholder";
-
-export const metadata: Metadata = { title: "Admin — ELi" };
+import AdminShell from "@/components/AdminShell";
+import AdminOverview from "@/components/AdminOverview";
 
 export default function AdminPage() {
-  return <PagePlaceholder title="Admin" />;
+  return (
+    <AdminShell active="overview">
+      <AdminOverview />
+    </AdminShell>
+  );
 }

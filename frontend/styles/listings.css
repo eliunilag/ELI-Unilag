@@ -1,0 +1,67 @@
+/* Opportunities + Latest updates: stacked cards of admin-published posts. */
+
+.listing {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: clamp(18px, 3vw, 28px);
+  margin: clamp(36px, 5vw, 56px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.listing-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: clamp(20px, 3vw, 28px);
+  border: var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: var(--pop);
+}
+.listing-card__tag {
+  margin: 0;
+  padding: 2px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--peri-wash);
+  font-weight: 700;
+  font-size: 14px;
+}
+.listing-card__title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.listing-card__meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
+}
+.listing-card__body {
+  margin: 0 0 6px;
+  font-size: 17px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.listing-card .btn {
+  margin-top: auto;
+}
+.listing-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: clamp(36px, 5vw, 56px);
+  padding: clamp(20px, 3vw, 28px);
+  border: 2px dashed var(--ink);
+  border-radius: 20px;
+  background: var(--paper);
+  max-width: 640px;
+}
+.listing-empty p {
+  margin: 0;
+}

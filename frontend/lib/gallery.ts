@@ -9,10 +9,12 @@
 
   While `src` is empty the card shows a styled placeholder.
 
-  This is static editorial content (like the TEAMS list on the home page), not
-  API data — see frontend/docs/decisions.md. If photos later come from the
-  backend, move this behind frontend/api/client.ts.
+  Photos uploaded in the admin dashboard (/admin/gallery) replace these
+  placeholders on the Gallery page as soon as at least one is published; see
+  app/gallery/page.tsx. The categories below are also the dashboard's choices.
 */
+
+import type { GalleryPhoto } from "@/types/content";
 
 export type GalleryCategoryId =
   "eld" | "outreach" | "training" | "conference" | "movie-night" | "dinner";
@@ -27,7 +29,7 @@ export type GalleryCategory = {
 };
 
 export type GalleryItem = {
-  id: number;
+  id: number | string;
   src: string;
   alt: string;
   title: string;
@@ -141,6 +143,22 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     featured: false,
   },
 ];
+
+/** Turns a photo published from the admin dashboard into a Gallery card. */
+export function fromPublishedPhoto(photo: GalleryPhoto): GalleryItem {
+  const known = GALLERY_CATEGORIES.some((c) => c.id === photo.category);
+  return {
+    id: photo.id,
+    src: photo.imageUrl,
+    alt: photo.alt,
+    title: photo.title,
+    caption: photo.caption ?? undefined,
+    date: photo.date ?? undefined,
+    category: known ? (photo.category as GalleryCategoryId) : GALLERY_CATEGORIES[0].id,
+    size: photo.size,
+    featured: photo.featured,
+  };
+}
 
 export function getCategory(id: GalleryCategoryId): GalleryCategory {
   // Every item's category is typed, so this lookup always succeeds.
