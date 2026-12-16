@@ -8,14 +8,15 @@ file is still the source of truth for anything cross-cutting (git rules, overall
 
 ## Role and scope
 
-This repo is **frontend only** today. A separate backend person and a separate UI/UX designer
-own their parts — don't do backend work, and don't redesign without checking with the
-designer.
+The repo has a frontend and, since 2026-12-15, a backend for the **admin dashboard** (approved
+by the team lead). A separate UI/UX designer owns the visual design — don't redesign without
+checking with them.
 
-- `frontend/` — the Next.js (App Router) + React + TypeScript app (the public site + web
-  app), deployed on Vercel. All frontend work happens here. See `frontend/CLAUDE.md`.
-- `backend/` — reserved for the backend team. No server, database, API route, auth logic,
-  migration, or ORM code belongs in this repo yet. See `backend/CLAUDE.md`.
+- `frontend/` — the Next.js (App Router) + React + TypeScript app (the public site, web app
+  and the `/admin` dashboard), deployed on Vercel. See `frontend/CLAUDE.md`.
+- `backend/` — the ELi API: NestJS + Drizzle + Neon Postgres, deployed on Render. Admin
+  login and the content the dashboard manages. See `backend/CLAUDE.md` and
+  `docs/admin-dashboard.md`.
 
 ## Setup
 
@@ -26,8 +27,9 @@ npm run dev
 ```
 
 Open http://localhost:3000. Other scripts (run from `frontend/`): `npm run build`,
-`npm run start` (serve a production build), `npm run lint`, `npm run typecheck`. There is no
-backend to run yet — see `backend/CLAUDE.md`.
+`npm run start` (serve a production build), `npm run lint`, `npm run typecheck`. To use the
+admin dashboard locally, also run the API — see "Running it locally" in
+`docs/admin-dashboard.md`.
 
 ### Routes and page ownership
 
@@ -47,15 +49,15 @@ unclaimed.
 | About | `/about` | Built | Tiara |
 | Team | `/team` | Placeholder | |
 | Events | `/events` | Built | — |
-| Opportunities | `/opportunities` | Placeholder | |
+| Opportunities | `/opportunities` | Built (posts from admin) | — |
 | Resources | `/resources` | Placeholder | |
-| Latest updates | `/updates` | Placeholder | |
+| Latest updates | `/updates` | Built (posts from admin) | — |
 | Join us | `/join` | Placeholder | |
-| Gallery | `/gallery` | Built (photos pending) | Tiara |
+| Gallery | `/gallery` | Built (photos from admin) | Tiara |
 | Sponsors | `/sponsors` | Placeholder | |
 | Contact | `/contact` | Built | — |
 | Login | `/login` | Placeholder (Phase 2) | |
-| Admin | `/admin` | Placeholder (Phase 2) | |
+| Admin | `/admin` | Built (admin dashboard) | — |
 
 `/programs` permanently redirects to `/events`; ELI treats programmes and events as one
 destination, so there is no separate Programs page.
@@ -70,38 +72,40 @@ destination, so there is no separate Programs page.
 3. **Phase 3 — personalised feed, opportunities board, events list with RSVP, member
    profile**, all on mock data. Not started.
 
+**Admin dashboard** (approved 2026-12-15, built alongside Phase 1): admin-only login (no
+sign-up), drafts the author can publish themselves, for Events (synced with Google Calendar),
+Opportunities, Announcements and Gallery. See `docs/admin-dashboard.md`.
+
 Out of scope, don't build: mentorship matching, learning library, Market Day directory, FAQ
-assistant, gamification, admin tools, dark mode, payments, push notifications.
+assistant, gamification, dark mode, payments, push notifications. Admin tools beyond the four
+dashboard sections above need the team lead's go-ahead first.
 
-## No backend work (strict)
+## Backend boundaries
 
-- No server, database, API route, serverless function, auth logic, migration, ORM, or Docker
-  setup. No Supabase/Firebase/hosted backend. Don't install backend packages. This includes
-  Next.js's own server features that cross into backend territory — no Route Handlers
-  (`app/api/`), Server Actions that touch real data, or middleware doing auth/data work.
-- Forms validate client-side only and show success/error from mock data — never really submit.
-- The only data code allowed: types in `frontend/types/`, mock data in
+- All server/database/auth code lives in `backend/` (NestJS). The frontend has no Route
+  Handlers (`app/api/`), no Server Actions touching data, no middleware doing auth/data work,
+  and no database access. `/api/*` on the website is only a proxy to the backend, set up in
+  `frontend/next.config.ts`.
+- No Supabase/Firebase or other hosted backends beyond the agreed stack: Neon (database),
+  Render (API hosting), Cloudinary (images), Google Calendar (events).
+- Data code in the frontend: types in `frontend/types/`, local samples in
   `frontend/api/mock/`, and **one** api client file, `frontend/api/client.ts`, that every
-  component goes through to read mock data (e.g. `getOpportunities()`) — no component calls
-  `fetch`, imports mock data directly, or adds a second entry point. None of these exist yet
-  (see `frontend/docs/decisions.md` for why); create them when a page actually needs data,
-  not speculatively. Draft types: `Member`, `Opportunity`, `EventItem`.
-- The real API shape is **not agreed yet** — see `docs/api-contract.md` (currently a draft
-  template). Until the team agrees it, `frontend/api/client.ts` only ever returns mock data,
-  regardless of env vars.
-- Mock mode is the default (`NEXT_PUBLIC_USE_MOCKS`). A single unused real-request helper may
-  exist, switched by `NEXT_PUBLIC_USE_MOCKS`/`NEXT_PUBLIC_API_BASE_URL`, but don't build it
-  out or test it. Next.js only exposes `NEXT_PUBLIC_`-prefixed vars to the browser.
+  component goes through — no component calls `fetch`, imports mock data directly, or adds
+  a second entry point.
+- `docs/api-contract.md` is the agreed contract for admin + public content; member features
+  (Phase 2/3) there are still draft — don't build against them yet.
+- `NEXT_PUBLIC_USE_MOCKS=true` (local development only) makes public reads return labelled
+  samples; production never sets it. `API_BASE_URL` (server-only) points at the backend.
 - Every screen needs loading, empty, and error (with retry) states.
 - Never write real keys/tokens/passwords anywhere — only variable names go in `.env.example`.
   No API keys belong in frontend code at all (see Security below) — a real backend sits
   between the browser and any key-requiring service.
-- **One scoped exception**: the Events page (`frontend/lib/events/ical.ts`) reads a real,
+- **Events page feed**: the Events page (`frontend/lib/events/ical.ts`) reads a real,
   public, read-only Google Calendar feed server-side (a plain async function + Server
   Component data fetch, not a Route Handler, no auth, no database) — explicitly authorized by
   the team lead for that one feature. It's unrelated to the mock-API system above; see
-  `frontend/docs/decisions.md` ("Events page") and `docs/events-calendar.md`. Don't treat this
-  as license to add other server-side integrations without asking first.
+  `frontend/docs/decisions.md` ("Events page") and `docs/events-calendar.md`. Admin edits reach
+  that feed because the backend writes to the same Google Calendar.
 
 ## Design reference and tokens
 
@@ -162,16 +166,12 @@ Server Component otherwise.
 
 ## API rules
 
-- `docs/api-contract.md` is the draft contract for the real backend API — endpoint names and
-  request/response shapes, marked **"to be agreed by the team"**. It is not final; don't
-  build frontend code that assumes it is.
-- Until the team agrees the contract, the frontend only ever reads mock data, and only
-  through **one** file: `frontend/api/client.ts` (not created yet — create it when a page
-  first needs data, alongside `frontend/types/` and `frontend/api/mock/`). No other file
-  calls `fetch`, imports from `frontend/api/mock/` directly, or defines a second client.
-- When the contract is agreed, update `docs/api-contract.md` first (remove the "to be agreed"
-  marker, note it in `frontend/docs/decisions.md`), then wire `frontend/api/client.ts` to the
-  real endpoints behind `NEXT_PUBLIC_USE_MOCKS`.
+- `docs/api-contract.md` is the contract between `frontend/` and `backend/`. Change it (and
+  `frontend/types/content.ts`) in the same PR as any endpoint or shape change, and note it in
+  `frontend/docs/decisions.md`.
+- The frontend talks to the API only through `frontend/api/client.ts`: public pages call
+  `API_BASE_URL` server-side; the admin dashboard calls `/api/*` (proxied) in the browser so
+  its login cookie stays first-party.
 
 ## Git rules
 
@@ -208,8 +208,8 @@ Everyone else needs a PR + review, no exceptions.
 - Never commit `.env` files, real API keys, tokens, or passwords — only variable *names* go
   in `.env.example`, and keep it up to date whenever a variable is added or removed.
 - No API keys in frontend code, ever — not even behind `NEXT_PUBLIC_*` (anything with that
-  prefix ships to the browser, visible to anyone). A key-requiring service is called from a
-  real backend once one exists, never directly from this app.
+  prefix ships to the browser, visible to anyone). Key-requiring services (Cloudinary, Google)
+  are called only from `backend/`, with keys in Render's settings.
 - If you ever commit a secret by mistake, don't just delete it in a new commit — it's still
   in history. Flag it to the team lead immediately so the key can be rotated.
 
@@ -217,7 +217,7 @@ Everyone else needs a PR + review, no exceptions.
 
 Builds, typechecks, and lints cleanly. Matches the reference at phone/tablet/desktop widths.
 Nothing on desktop is missing on mobile. Loading/empty/error states exist where data is
-involved, through `frontend/api/client.ts` only. Uses tokens only. No backend code. No
-secrets committed. Decisions worth remembering are logged in `frontend/docs/decisions.md`.
+involved, through `frontend/api/client.ts` only. Uses tokens only. Backend code only in
+`backend/`, with the API contract updated. No secrets committed. Decisions worth remembering are logged in `frontend/docs/decisions.md`.
 
 .

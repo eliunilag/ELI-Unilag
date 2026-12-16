@@ -6,8 +6,8 @@ ambitious women in engineering at UNILAG.
 ## Repo structure
 
 ```
-frontend/   Next.js (App Router) + React + TypeScript frontend (the public site + web app)
-backend/    Reserved for the backend team — no backend code lives here yet
+frontend/   Next.js (App Router) + React + TypeScript frontend (public site + /admin dashboard)
+backend/    NestJS API + Neon Postgres for the admin dashboard (deployed on Render)
 ```
 
 See [`frontend/README.md`](frontend/README.md) if present, or just below, for how to run
@@ -32,16 +32,21 @@ Vercel.
 gallery and other destinations. `/programs` redirects to `/events`; the other planned routes
 are listed in [`CLAUDE.md`](CLAUDE.md)'s page-ownership table with their current status.
 
-**Phase 2 (auth/onboarding) and Phase 3 (feed/opportunities/events/profile)** have not been
-started.
+**Admin dashboard** (`/admin`): admins log in and publish Events (synced with Google
+Calendar), Opportunities, Announcements and Gallery photos — see
+[`docs/admin-dashboard.md`](docs/admin-dashboard.md).
+
+**Phase 2 (member auth/onboarding) and Phase 3 (feed/profile/RSVP)** have not been started.
 
 ## Docs
 
 - [`CLAUDE.md`](CLAUDE.md) — the full project brief, page list/ownership, and rules this
   repo is built under (also [`frontend/CLAUDE.md`](frontend/CLAUDE.md) and
   [`backend/CLAUDE.md`](backend/CLAUDE.md) for folder-specific rules).
-- [`docs/api-contract.md`](docs/api-contract.md) — the draft API contract between frontend
-  and backend (not agreed yet).
+- [`docs/api-contract.md`](docs/api-contract.md) — the API contract between frontend and
+  backend (admin + public content agreed; member features still draft).
+- [`docs/admin-dashboard.md`](docs/admin-dashboard.md) — using the dashboard, adding admins,
+  and one-time setup (Neon, Cloudinary, Google Calendar, Render, Vercel).
 - [`docs/events-calendar.md`](docs/events-calendar.md) — how to add an event to the Events
   page (it reads from a shared Google Calendar).
 - [`frontend/docs/decisions.md`](frontend/docs/decisions.md) — log of assumptions and

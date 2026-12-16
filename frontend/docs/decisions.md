@@ -318,3 +318,30 @@
   same `next/font/google` pattern, which had the same conflict with `CLAUDE.md`'s stated
   rule. `events.css` now uses the literal font-family names; the `--ev-font-*` variables
   are gone.
+
+## Admin dashboard (`feature/admin-dashboard`)
+
+- **Backend approved.** The team lead approved admin tools and a real backend (2026-12-15):
+  NestJS 12 + Drizzle + Neon Postgres in `backend/`, on Render; Cloudinary for photos. Admin-only
+  logins (no sign-up), and the author can publish their own draft. Root/folder `CLAUDE.md`s and
+  `docs/api-contract.md` were updated to match; member features stay draft.
+- **Google Calendar is the only home for published events.** Publishing writes to the calendar
+  through a service account; drafts live in the database until then. No copy means no sync to
+  drift: an edit in Google Calendar *is* the edit the dashboard shows. The Events page keeps
+  reading the calendar's iCal feed unchanged. Repeating events are listed but edited in Google.
+- **Dashboard calls `/api/*`, proxied by `next.config.ts` rewrites** (not a Route Handler) to
+  the API. Same-origin keeps the httpOnly login cookie first-party, so Safari's third-party
+  cookie blocking can't break login, and no token is ever readable by page scripts.
+- **Drizzle, not Prisma**: plain TypeScript schema + committed SQL migrations, no generated
+  client or engine binaries; migrations run on every API start so Render's free plan needs no
+  separate deploy step. `tsx` hung on Windows for the scripts, so they run from the build.
+- **One generic `AdminContentManager`** renders every section from `lib/admin/resources.ts`
+  (fields, validation, list summary) instead of four near-identical screens.
+- **Gallery components now take `items` as a prop** (Tiara's page): published photos replace
+  the placeholder tiles once at least one exists; if the API is down the page falls back to the
+  visibly-placeholder tiles rather than erroring. `GalleryItem.id` widened to `number | string`.
+- **Mock mode is opt-in** (`NEXT_PUBLIC_USE_MOCKS=true`, local only) so labelled samples can
+  never reach production by a missing variable. `NEXT_PUBLIC_API_BASE_URL` (never used) was
+  replaced by server-only `API_BASE_URL`.
+- **Dashboard design** follows the site theme (tokens, sticker-card borders/shadows, pill
+  buttons) without a designer mock-up — flag for the UI/UX designer to review.

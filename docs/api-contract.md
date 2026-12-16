@@ -1,115 +1,139 @@
-# API contract (DRAFT — to be agreed by the team)
+# API contract
 
-**Status: draft template, not agreed.** Nothing here is final. The frontend must not assume
-any of this is real — see `frontend/CLAUDE.md` / root `CLAUDE.md` "API rules": until this
-doc says otherwise, the frontend only reads mock data through `frontend/api/client.ts`.
+This file describes the ELi API (`backend/`) that the website (`frontend/`) talks to.
 
-When the team agrees a section below, remove its "(draft)" marker, update the date at the
-bottom, and log the change in `frontend/docs/decisions.md`. Until every section below is
-agreed, treat the whole document as draft.
+- **Agreed and built:** the admin dashboard and the public content it publishes (Opportunities,
+  Announcements, Gallery, Events). This was approved by the team lead on 2026-12-15.
+- **Still draft:** the member features planned for Phase 2/3 (member sign-up, profiles, RSVP).
+  These are at the bottom, marked **(draft)**. Don't build against them until the team agrees
+  them.
 
-## Backend language & framework (draft)
+When something changes, update this file and add a note to `frontend/docs/decisions.md`.
 
-*To be filled in by the backend team.* Example of the level of detail needed once decided:
+## Stack (agreed)
 
-- Language/runtime: _TBD_ (e.g. Node.js + TypeScript, Python, etc.)
-- Framework: _TBD_ (e.g. Express, Fastify, Django, FastAPI, etc.)
-- Database: _TBD_
-- Auth strategy: _TBD_ (e.g. session cookie, JWT — affects how the frontend stores/sends it)
-- Base URL convention: _TBD_ (what `NEXT_PUBLIC_API_BASE_URL` should point at in each env)
+- **API:** NestJS 12 (TypeScript, ES modules) in `backend/`.
+- **Database:** Postgres on [Neon](https://neon.tech), accessed with Drizzle ORM. Migrations
+  live in `backend/drizzle/`.
+- **Hosting:** the API runs on Render (`render.yaml`); the website stays on Vercel.
+- **Images:** gallery photos are uploaded to Cloudinary.
+- **Events:** Google Calendar is the only place published events are stored. The API reads and
+  writes it with a Google service account.
 
-## Conventions (draft)
+## How the website reaches the API
 
-- Request/response bodies: JSON, `Content-Type: application/json`.
-- Error shape (draft, placeholder — agree a real one):
-  ```json
-  { "error": { "code": "string", "message": "string" } }
-  ```
-- Auth header (draft, placeholder): `Authorization: Bearer <token>`.
-- Pagination (draft, placeholder, if a list endpoint needs it): `?page=1&pageSize=20`,
-  response includes `{ "items": [...], "total": number, "page": number, "pageSize": number }`.
+- **Public pages** (Server Components) call the API directly at `API_BASE_URL`, a server-only
+  variable. Responses are cached for 60 seconds.
+- **The admin dashboard** runs in the browser and calls `/api/*` on the website's own domain.
+  `frontend/next.config.ts` forwards those requests to the API. Because the dashboard and the API
+  share a domain, the login cookie counts as first-party.
+- All requests from the website go through `frontend/api/client.ts`.
 
-## Data shapes (draft)
+## Auth (agreed)
 
-These match the draft TypeScript types referenced in `frontend/CLAUDE.md`. Field names/types
-below are placeholders for the team to confirm, rename, or extend — not a spec to build against yet.
+- Only admins can log in, and there is no sign-up page. Admins are added with
+  `npm run admin:create` in `backend/` (see `docs/admin-dashboard.md`).
+- `POST /auth/login` checks the email and password. On success it sets an
+  `eli_admin_session` cookie that lasts 12 hours. The cookie is httpOnly, SameSite=Lax, and
+  Secure in production. It holds a signed JWT.
+- Every `/admin/*` route requires that cookie. Without it, the API returns `401`.
+- Login is rate-limited to 8 attempts per email address every 15 minutes. There is also a
+  general limit of 120 requests per minute per IP address.
+- Whoever writes a draft can publish it. There is no separate reviewer role.
 
-### Member (draft)
+## Errors (agreed)
+
+Errors use NestJS's standard shape:
+
+```json
+{ "statusCode": 400, "error": "Bad Request", "message": "Readable text" }
+```
+
+For validation errors, `message` can be an array of strings. Status codes used:
+
+- `400` invalid input
+- `401` not logged in
+- `404` not found
+- `409` repeating calendar events, which must be edited in Google Calendar itself
+- `429` too many requests
+- `503` Cloudinary or Google Calendar isn't set up yet
+
+## Data shapes (agreed)
+
+The TypeScript types are in `frontend/types/content.ts`. Every content item has a `status` of
+`"draft"` or `"published"`. Public endpoints only return published items, and they leave out
+admin-only fields (who wrote it, its status).
+
+| Shape | Fields |
+| --- | --- |
+| Opportunity | `id, title, organization, type, description, applyUrl, location?, deadline?` (YYYY-MM-DD), `publishedAt`. `type` is one of `internship`, `scholarship`, `job`, `competition`, `programme`, `other`. |
+| Announcement | `id, title, body, linkUrl?, linkLabel?, publishedAt` |
+| GalleryPhoto | `id, title, alt, caption?, date?, category, size, featured, imageUrl`. `category` uses the ids in `frontend/lib/gallery.ts`. `size` is `normal`, `tall` or `wide`. |
+| AdminEvent | `id, status, title, category, description, location?, registerUrl?, allDay, start, end, repeating, calendarLink, updatedAt`. Ids look like `draft_<uuid>` or `cal_<googleId>`. All-day dates are `YYYY-MM-DD`, with an inclusive end date. Timed events use ISO date-times. |
+
+The website's own `EventItem` (in `frontend/types/events.ts`) is unchanged. The Events page
+still reads the calendar's iCal feed (`frontend/lib/events/ical.ts`). When the dashboard writes
+an event, it uses the same conventions that page reads:
+
+- a `[Workshop]`, `[Talk]` or `[Hangout]` prefix on the title
+- a `Register: <url>` line in the description
+
+## Endpoints (agreed)
+
+| Endpoint | Method | Auth | Request | Response |
+| --- | --- | --- | --- | --- |
+| `/health` | GET | — | — | `{ ok: true }` |
+| `/opportunities` | GET | — | — | `Opportunity[]`: published, deadline today or later (Lagos time) or no deadline |
+| `/announcements` | GET | — | — | `Announcement[]`: published, newest first, at most 50 |
+| `/gallery` | GET | — | — | `GalleryPhoto[]`: published, newest first |
+| `/auth/login` | POST | — | `{ email, password }` | `{ admin }`, and sets the cookie |
+| `/auth/logout` | POST | — | — | `204`, and clears the cookie |
+| `/auth/me` | GET | admin | — | `{ admin: { id, email, name } }` |
+| `/auth/change-password` | POST | admin | `{ currentPassword, newPassword }` (new password at least 12 characters) | `204` |
+| `/admin/opportunities` | GET, POST | admin | POST takes the fields above plus an optional `status` | the list / the created item |
+| `/admin/opportunities/:id` | PATCH, DELETE | admin | any subset of the fields, including `status` | the item / `204` |
+| `/admin/announcements[/:id]` | same as opportunities | admin | | |
+| `/admin/gallery[/:id]` | same as opportunities | admin | `imageUrl` must come from the upload endpoint | |
+| `/admin/uploads/image` | POST | admin | multipart `file` (JPG, PNG or WebP, at most 10 MB) | `{ imageUrl, imagePublicId, width, height }` |
+| `/admin/events` | GET | admin | — | `{ calendarConnected, items: AdminEvent[] }`: drafts plus calendar events from 90 days ago onwards |
+| `/admin/events` | POST | admin | event fields plus an optional `status` | `AdminEvent` |
+| `/admin/events/:id` | PATCH, DELETE | admin | any subset of the event fields, including `status` | `AdminEvent` / `204` |
+
+What happens to events when their status changes:
+
+- **Publishing a draft event** creates it in Google Calendar and deletes the draft. Its id
+  changes from `draft_…` to `cal_…`.
+- **Moving a published event back to drafts** saves it as a draft and removes it from the
+  calendar.
+- **Repeating events** made in Google Calendar are listed, but the API answers `409` if you try
+  to change them. Edit those in Google Calendar.
+
+## Member features (draft, not agreed)
+
+These are placeholders for Phase 2/3 (member sign-up, profiles, a personalised feed, RSVP).
+Nothing here is built.
 
 ```ts
 type Member = {
   id: string;
   name: string;
-  department: string; // one of the departments listed in the Home page's Departments section
-  level: string; // e.g. academic year/level
+  department: string;
+  level: string;
   interests: string[];
   avatarUrl?: string;
 };
 ```
 
-### Opportunity (draft)
-
-```ts
-type Opportunity = {
-  id: string;
-  title: string;
-  type: string; // e.g. "internship" | "scholarship" | "competition" — to be agreed as an enum
-  description: string;
-  link: string; // external application link
-  deadline?: string; // ISO date
-};
-```
-
-### EventItem — implemented, but for a different feature than this draft covers
-
-The Events page (`/events`) implements its own `EventItem` already — see
-`frontend/types/events.ts`. It's **not** part of this mock-API/backend-RSVP system: it reads
-a real, public, read-only Google Calendar feed server-side (`frontend/lib/events/ical.ts`),
-not mock data, and has no RSVP/auth of its own. The real, in-use shape:
-
-```ts
-type EventCategory = "workshop" | "talk" | "hangout";
-
-type EventItem = {
-  id: string;
-  title: string;
-  category: EventCategory;
-  start: string; // ISO datetime (UTC instant)
-  end: string; // ISO datetime (UTC instant)
-  allDay: boolean;
-  location?: string;
-  description: string;
-  rsvpUrl?: string; // from a "Register:" line in the calendar event's description
-};
-```
-
-The row below (`/api/events`, `/api/events/:id/rsvp`) is still a separate, unbuilt, draft
-concept — a personalized/RSVP-able events list on mock data for Phase 3, distinct from this
-public calendar display. See `frontend/docs/decisions.md` ("Events page") and
-`docs/events-calendar.md` for how the real calendar integration works.
-
-## Endpoints (draft)
-
-Placeholder names only — confirm paths, methods, and auth requirements with the backend team
-before building against any of these.
-
 | Endpoint (draft) | Method | Request | Response (draft) |
 | --- | --- | --- | --- |
-| `/api/members/me` | GET | auth header | `Member` |
-| `/api/opportunities` | GET | query: pagination (draft) | `Opportunity[]` (paginated, draft) |
-| `/api/events` | GET | query: pagination (draft) | `EventItem[]` (paginated, draft) |
-| `/api/events/:id/rsvp` | POST | auth header | `{ "status": "confirmed" }` (draft) |
-| `/api/auth/login` | POST | `{ "email": string, "password": string }` | auth token (draft) |
-| `/api/auth/signup` | POST | `{ "email": string, "password": string, ... }` (draft) | auth token (draft) |
+| `/members/me` | GET | member session | `Member` |
+| `/events/:id/rsvp` | POST | member session | `{ "status": "confirmed" }` |
+| `/auth/signup` | POST | `{ email, password, ... }` | member session |
 
-## Open questions for the team
+Open questions:
 
-- Final backend language/framework/hosting.
-- Final auth strategy and token storage (cookie vs. localStorage — affects frontend code).
-- Final error shape and status code conventions.
-- Whether pagination is needed for Phase 3's opportunities/events lists, and in what shape.
-- Final field names/types for `Member`, `Opportunity`, `EventItem` (the draft shapes above are
-  guesses based on what Phase 2/3 are expected to need — not confirmed with the backend team).
+- How member auth should relate to admin auth.
+- Whether the public lists need pagination once there's more content.
 
 ---
-*Last updated: 2026-12-05. Status: draft, not agreed.*
+*Last updated: 2026-12-15. Admin and public content: agreed. Member features: draft.*

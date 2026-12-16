@@ -6,28 +6,32 @@ backend work.
 
 ## Status
 
-Not started. This folder has no code in it yet — just this file and `README.md`. The
-frontend (`../frontend/`) currently runs entirely on mock data and does not call a real API.
-
-## Before writing any backend code
-
-1. Agree the API contract with the frontend team in `../docs/api-contract.md` — it's a draft
-   template today (language/framework, endpoints, request/response shapes are all
-   placeholders). Update it and clear its "to be agreed" marker as decisions are made, and
-   log each decision in `../frontend/docs/decisions.md`.
-2. Pick and document the language/framework/database/auth strategy in that same file — this
-   repo doesn't prescribe one.
-3. Don't build ahead of what `../docs/api-contract.md` says the frontend needs. Check the
-   page-ownership table and Phase list in root `CLAUDE.md` for what's actually in scope.
+Built: the ELi API for the admin dashboard (approved by the team lead, 2026-12-15). NestJS 12
++ Drizzle ORM + Neon Postgres, deployed on Render (`../render.yaml`). See `README.md` for
+scripts and layout, `../docs/api-contract.md` for endpoints, `../docs/admin-dashboard.md` for
+setup.
 
 ## Rules
 
-- Don't touch `frontend/` — that's a different team's folder. If a shared file (like
-  `../docs/api-contract.md` or `../frontend/types/`) needs to change, propose it and get the
-  frontend team's agreement first, per root `CLAUDE.md`'s collaboration rules.
-- Same git rules as the rest of the repo apply here: no direct commits/pushes to `main`,
-  feature/chore branches, PR + review to merge (see root `CLAUDE.md` "Git rules").
-- Same security rules apply: never commit `.env` files, keys, tokens, or passwords. Keep a
-  `backend/.env.example` (once there are env vars) with variable names only, no real values.
-- Whatever framework is chosen, keep real secrets out of the repo entirely (use the hosting
-  platform's own secret/env management, not files committed to git).
+- **Scope:** admin login and the content the dashboard manages (Events, Opportunities,
+  Announcements, Gallery). Member accounts / sign-up / RSVP (Phase 2/3) are still draft in
+  `../docs/api-contract.md` — don't build them until the team agrees them there.
+- **Contract first:** any new or changed endpoint or response shape is updated in
+  `../docs/api-contract.md` and `../frontend/types/content.ts` in the same change, and logged
+  in `../frontend/docs/decisions.md`.
+- **ES modules:** NestJS 12 is ESM-only, so relative imports end in `.js`
+  (`import { x } from "./x.js"`) even though the files are `.ts`.
+- **Database changes:** edit `src/db/schema.ts`, run `npm run db:generate`, commit the new SQL
+  in `drizzle/`. Never edit an already-committed migration. Migrations run on every start.
+- **Every `/admin/*` route** uses `@UseGuards(AdminGuard)` and validates its body with a
+  class-validator DTO (the global ValidationPipe strips unknown fields). Public routes return
+  published content only, without internal fields.
+- **Events:** Google Calendar is the single source of truth for published events — never copy
+  them into the database. Keep the `[Category]` title prefix and `Register:` line conventions
+  in `src/events/event-format.ts` in step with `../frontend/lib/events/ical.ts`.
+- **Errors for admins** are plain-language sentences (they're shown directly in the
+  dashboard); a missing integration returns 503 with a message saying what isn't set up.
+- **Secrets:** never commit `.env`, keys, tokens or passwords. Variable *names* go in
+  `.env.example`; real values live in Render's settings or your local `.env`.
+- Same git rules as the rest of the repo: feature/chore branches, PR + review into `main`,
+  show the diff before every commit.

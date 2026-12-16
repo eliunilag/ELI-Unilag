@@ -28,8 +28,9 @@ styles/       tokens.css (designer-owned) and effects.css (raw CSS, reduced-moti
 public/       Static assets served at site root (images, fonts)
 reference/    Read-only design source — never edit
 docs/         decisions.md — log of decisions/assumptions made while building this folder
-types/        (not created yet) draft data types — see root CLAUDE.md "API rules"
-api/          (not created yet) client.ts + mock/ — see root CLAUDE.md "API rules"
+types/        Data types shared with the API (content.ts, events.ts)
+api/          client.ts (the one way to reach the API) + mock/ (local samples)
+lib/admin/    Admin dashboard section definitions (fields, validation)
 ```
 
 ## Rules specific to this folder
@@ -47,7 +48,11 @@ api/          (not created yet) client.ts + mock/ — see root CLAUDE.md "API ru
 - Follow the existing component conventions (see root `CLAUDE.md` "Code conventions"):
   reuse `Button`/`Section`/`icons`/`PagePlaceholder` rather than writing new ones; one
   component per file in `components/`, PascalCase filename matching the export.
-- No backend work here — see root `CLAUDE.md` "No backend work" and "API rules". All data is
-  mock, read through the single `api/client.ts` file once it exists.
+- No backend code here — that lives in `../backend/` (see root `CLAUDE.md` "Backend
+  boundaries"). All data goes through the single `api/client.ts`; `/api/*` is only a proxy to
+  the backend (`next.config.ts`). Set `API_BASE_URL` in `.env.local` to use the dashboard.
+- `/admin` screens are client components (`AdminShell`, `AdminContentManager`, …) styled in
+  `styles/admin.css` with existing tokens. Add a new dashboard section by adding an entry to
+  `lib/admin/resources.ts`, not a new manager component.
 - Log meaningful decisions/assumptions in `docs/decisions.md` (2–3 lines, with the why), and
-  keep `.env.example` current whenever a `NEXT_PUBLIC_*` variable is added or removed.
+  keep `.env.example` current whenever an environment variable is added or removed.

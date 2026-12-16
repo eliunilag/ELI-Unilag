@@ -4,11 +4,10 @@ import { useRef, useState } from "react";
 import Section from "./Section";
 import GalleryMedia from "./GalleryMedia";
 import GalleryLightbox from "./GalleryLightbox";
-import { GALLERY_ITEMS, getCategory } from "@/lib/gallery";
+import { getCategory, type GalleryItem } from "@/lib/gallery";
 
-const FEATURED = GALLERY_ITEMS.filter((item) => item.featured);
-
-export default function GalleryFeatured() {
+export default function GalleryFeatured({ items }: { items: GalleryItem[] }) {
+  const FEATURED = items.filter((item) => item.featured);
   const trackRef = useRef<HTMLUListElement>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 

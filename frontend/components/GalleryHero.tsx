@@ -1,9 +1,9 @@
 import Section from "./Section";
 import Button from "./Button";
 import GalleryMedia from "./GalleryMedia";
-import { GALLERY_ITEMS } from "@/lib/gallery";
+import type { GalleryItem } from "@/lib/gallery";
 
-export default function GalleryHero() {
+export default function GalleryHero({ items }: { items: GalleryItem[] }) {
   return (
     <Section id="gallery-hero" ariaLabelledBy="gallery-hero-title" className="gallery-hero">
       <div className="gallery-hero__copy">
@@ -24,7 +24,7 @@ export default function GalleryHero() {
 
       {/* Three tilted "printed photos" built from the first gallery items */}
       <div className="gallery-hero__stack" aria-hidden="true">
-        {GALLERY_ITEMS.slice(0, 3).map((item) => (
+        {items.slice(0, 3).map((item) => (
           <div key={item.id} className="gallery-hero__frame">
             <GalleryMedia item={item} className="gallery-hero__media" />
           </div>

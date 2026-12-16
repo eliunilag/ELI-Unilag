@@ -6,9 +6,9 @@ import GalleryMedia from "./GalleryMedia";
 import GalleryLightbox from "./GalleryLightbox";
 import {
   GALLERY_CATEGORIES,
-  GALLERY_ITEMS,
   getCategory,
   type GalleryCategoryId,
+  type GalleryItem,
 } from "@/lib/gallery";
 
 type Filter = GalleryCategoryId | "all";
@@ -19,12 +19,11 @@ const FILTERS: { id: Filter; label: string }[] = [
 ];
 
 // Filter buttons + photo grid + lightbox for the main gallery.
-export default function GalleryBrowser() {
+export default function GalleryBrowser({ items }: { items: GalleryItem[] }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const visible =
-    filter === "all" ? GALLERY_ITEMS : GALLERY_ITEMS.filter((item) => item.category === filter);
+  const visible = filter === "all" ? items : items.filter((item) => item.category === filter);
 
   return (
     <Section id="gallery" ariaLabelledBy="gallery-title" className="gallery-browser">

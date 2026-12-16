@@ -1,16 +1,38 @@
 # ELi backend
 
-Reserved for the backend team. No backend code, server, database, or API lives in this
-repository yet — the frontend (`../frontend/`) runs entirely on mock data from
-`frontend/api/mock/` (not created yet — created when a page first needs it) until a real
-backend is wired up here.
+The ELi API: a NestJS 12 app (TypeScript, ES modules) with a Postgres database on Neon. It
+powers the admin dashboard at `/admin` on the website, and serves the published
+Opportunities, Announcements and Gallery photos to the public pages. Published events live in
+Google Calendar, which the API reads and writes.
 
-See `../docs/api-contract.md` for the draft API contract (endpoints, request/response
-shapes) — it's marked "to be agreed by the team"; please review and help finalize it before
-building against it. See `../frontend/types/` (once added) for the draft TypeScript shapes
-the frontend expects (`Member`, `Opportunity`, `EventItem`), and `../frontend/.env.example`
-for the environment variables the frontend reads when pointed at a real API
-(`NEXT_PUBLIC_USE_MOCKS`, `NEXT_PUBLIC_API_BASE_URL`).
+- Setup, deployment (Render) and adding admins: [`../docs/admin-dashboard.md`](../docs/admin-dashboard.md)
+- Endpoints and data shapes: [`../docs/api-contract.md`](../docs/api-contract.md)
+- Rules for working in this folder: [`CLAUDE.md`](CLAUDE.md)
 
-See `CLAUDE.md` in this folder for the rules that apply once backend work starts here, and
-the root `CLAUDE.md` for the project-wide git/collaboration rules.
+```powershell
+copy .env.example .env   # then fill it in
+npm install
+npm run dev              # http://localhost:4000
+```
+
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Start the API and restart it when files change |
+| `npm run build` / `npm start` | Build, then apply migrations and run the built API |
+| `npm run db:generate` | Write a new SQL migration after changing `src/db/schema.ts` |
+| `npm run db:migrate` | Apply migrations to `DATABASE_URL` |
+| `npm run admin:create -- --email … --name "…"` | Add an admin (prints a one-time password); add `--reset` to reset one |
+| `npm run lint` / `npm run typecheck` | Checks |
+
+## Layout
+
+```
+src/main.ts            Entry point (cookies, validation, CORS)
+src/db/                Drizzle schema + database connection
+src/auth/              Admin login, session cookie, AdminGuard
+src/content/           Opportunities, Announcements, Gallery (public + admin routes)
+src/uploads/           Cloudinary image uploads
+src/events/            Google Calendar sync for events
+src/scripts/           migrate + create-admin command-line scripts
+drizzle/               SQL migrations (generated, committed)
+```

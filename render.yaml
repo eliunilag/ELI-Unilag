@@ -1,0 +1,37 @@
+# Render Blueprint for the ELi API (backend/). See docs/admin-dashboard.md.
+# Secrets marked `sync: false` are typed into Render's dashboard, never stored here.
+services:
+  - type: web
+    name: eli-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    # Dev dependencies (the Nest CLI, TypeScript) are needed to build.
+    buildCommand: npm ci --include=dev && npm run build
+    # Applies any new database migrations, then starts the API.
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: GOOGLE_CALENDAR_ID
+        sync: false
+      - key: GOOGLE_SERVICE_ACCOUNT_EMAIL
+        sync: false
+      - key: GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY
+        sync: false
