@@ -31,6 +31,8 @@ src/main.ts            Entry point (cookies, validation, CORS)
 src/db/                Drizzle schema + database connection
 src/auth/              Admin login, session cookie, AdminGuard
 src/content/           Opportunities, Announcements, Gallery (public + admin routes)
+src/team/              About page name tags (public + admin routes)
+src/page-photos/       Fixed photo spots, e.g. About key moments (public + admin routes)
 src/uploads/           Cloudinary image uploads
 src/events/            Google Calendar sync for events
 src/scripts/           migrate + create-admin command-line scripts

@@ -53,6 +53,7 @@ lib/admin/    Admin dashboard section definitions (fields, validation)
   the backend (`next.config.ts`). Set `API_BASE_URL` in `.env.local` to use the dashboard.
 - `/admin` screens are client components (`AdminShell`, `AdminContentManager`, …) styled in
   `styles/admin.css` with existing tokens. Add a new dashboard section by adding an entry to
-  `lib/admin/resources.ts`, not a new manager component.
+  `lib/admin/resources.ts`, not a new manager component. (Exceptions: `AdminTeamManager` and
+  `AdminPagePhotos`, whose data isn't a flat draft/live list; they still reuse `AdminField`.)
 - Log meaningful decisions/assumptions in `docs/decisions.md` (2–3 lines, with the why), and
   keep `.env.example` current whenever an environment variable is added or removed.

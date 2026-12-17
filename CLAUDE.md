@@ -74,10 +74,12 @@ destination, so there is no separate Programs page.
 
 **Admin dashboard** (approved 2026-12-15, built alongside Phase 1): admin-only login (no
 sign-up), drafts the author can publish themselves, for Events (synced with Google Calendar),
-Opportunities, Announcements and Gallery. See `docs/admin-dashboard.md`.
+Opportunities, Announcements and Gallery; plus Team (the About page's name tags and photos)
+and Page photos (fixed photo spots such as the About page's key moments), added 2026-12-17.
+See `docs/admin-dashboard.md`.
 
 Out of scope, don't build: mentorship matching, learning library, Market Day directory, FAQ
-assistant, gamification, dark mode, payments, push notifications. Admin tools beyond the four
+assistant, gamification, dark mode, payments, push notifications. Admin tools beyond the six
 dashboard sections above need the team lead's go-ahead first.
 
 ## Backend boundaries

@@ -3,7 +3,8 @@
 This file describes the ELi API (`backend/`) that the website (`frontend/`) talks to.
 
 - **Agreed and built:** the admin dashboard and the public content it publishes (Opportunities,
-  Announcements, Gallery, Events). This was approved by the team lead on 2026-12-15.
+  Announcements, Gallery, Events). This was approved by the team lead on 2026-12-15. The
+  About page's Team tags and fixed page photos were added on 2026-12-17.
 - **Still draft:** the member features planned for Phase 2/3 (member sign-up, profiles, RSVP).
   These are at the bottom, marked **(draft)**. Don't build against them until the team agrees
   them.
@@ -71,6 +72,16 @@ admin-only fields (who wrote it, its status).
 | GalleryPhoto | `id, title, alt, caption?, date?, category, size, featured, imageUrl`. `category` uses the ids in `frontend/lib/gallery.ts`. `size` is `normal`, `tall` or `wide`. |
 | AdminEvent | `id, status, title, category, description, location?, registerUrl?, allDay, start, end, repeating, calendarLink, updatedAt`. Ids look like `draft_<uuid>` or `cal_<googleId>`. All-day dates are `YYYY-MM-DD`, with an inclusive end date. Timed events use ISO date-times. |
 
+**About page (no drafts: every change is live).**
+
+| Shape | Fields |
+| --- | --- |
+| TeamGroup | `id, kind, label, color, members: TeamMember[]`. `kind` is `executive` or `team`. `color` is one of `pink`, `purple`, `teal`, `yellow`, `orange`, `peri` (tokens.css names). |
+| TeamMember | `id, name, role?, imageUrl?`. `role` is e.g. "Lead" or "Deputy"; empty on executive tags. |
+| AdminTeamGroup / AdminTeamMember | the above plus `sortOrder, updatedAt`; members also `groupId, imagePublicId`. |
+| PagePhotos | `{ [slot]: { imageUrl, alt } }` for spots that have a photo. Slots: `about-eld`, `about-outreach`, `about-training`. |
+| AdminPagePhotoSlot | `slot, label, page, photo: { imageUrl, alt, updatedAt } \| null` |
+
 The website's own `EventItem` (in `frontend/types/events.ts`) is unchanged. The Events page
 still reads the calendar's iCal feed (`frontend/lib/events/ical.ts`). When the dashboard writes
 an event, it uses the same conventions that page reads:
@@ -94,7 +105,17 @@ an event, it uses the same conventions that page reads:
 | `/admin/opportunities/:id` | PATCH, DELETE | admin | any subset of the fields, including `status` | the item / `204` |
 | `/admin/announcements[/:id]` | same as opportunities | admin | | |
 | `/admin/gallery[/:id]` | same as opportunities | admin | `imageUrl` must come from the upload endpoint | |
-| `/admin/uploads/image` | POST | admin | multipart `file` (JPG, PNG or WebP, at most 10 MB) | `{ imageUrl, imagePublicId, width, height }` |
+| `/admin/uploads/image` | POST | admin | multipart `file` (JPG, PNG or WebP, at most 10 MB); optional `?folder=gallery\|team\|pages` (default `gallery`) | `{ imageUrl, imagePublicId, width, height }` |
+| `/team` | GET | — | — | `TeamGroup[]`: executives first, then teams, in the admins' order |
+| `/page-photos` | GET | — | — | `PagePhotos` |
+| `/admin/team` | GET | admin | — | `AdminTeamGroup[]` |
+| `/admin/team/groups` | POST | admin | `{ kind, label, color }` | the created tag |
+| `/admin/team/groups/:id` | PATCH, DELETE | admin | any of `label, color, kind` | the tag / `204` (deletes its people too) |
+| `/admin/team/members` | POST | admin | `{ groupId, name, role?, imageUrl?, imagePublicId? }`; `imageUrl` must come from the upload endpoint | the created person |
+| `/admin/team/members/:id` | PATCH, DELETE | admin | any subset of those fields (`groupId` moves them to another tag) | the person / `204` |
+| `/admin/team/groups/:id/move`, `/admin/team/members/:id/move` | POST | admin | `{ direction: "up" \| "down" }` | `204` |
+| `/admin/page-photos` | GET | admin | — | `AdminPagePhotoSlot[]` |
+| `/admin/page-photos/:slot` | PUT, DELETE | admin | PUT: `{ imageUrl, imagePublicId?, alt }` (`imageUrl` from the upload endpoint) | `204` (DELETE brings the placeholder back) |
 | `/admin/events` | GET | admin | — | `{ calendarConnected, items: AdminEvent[] }`: drafts plus calendar events from 90 days ago onwards |
 | `/admin/events` | POST | admin | event fields plus an optional `status` | `AdminEvent` |
 | `/admin/events/:id` | PATCH, DELETE | admin | any subset of the event fields, including `status` | `AdminEvent` / `204` |

@@ -345,3 +345,21 @@
   replaced by server-only `API_BASE_URL`.
 - **Dashboard design** follows the site theme (tokens, sticker-card borders/shadows, pill
   buttons) without a designer mock-up — flag for the UI/UX designer to review.
+
+## About page team photos and page photos (`feature/about-team-photos`)
+
+- **Team tags moved into the dashboard** (/admin/team), requested 2026-12-17: tags (executive
+  roles and teams) and the people on them, each with an optional photo, any number per tag.
+  Migration `0002_seed_team.sql` pre-fills today's names; `lib/team.ts` keeps the same list as
+  the page's fallback if the API is down, so the section is never empty.
+- **No drafts for Team or Page photos.** They're small edits to existing content, not posts;
+  a draft step would only add clicks. Changes go live (about a minute, the page cache).
+- **Photos overlap like the Gallery hero's printed snapshots**: tilted frames, overlap set in %
+  of the tag width so three fit on one row at any size (checked at 320px), wrapping after that.
+- **Page photos is a fixed list of spots** defined in `backend/src/page-photos/page-photos.ts`
+  (the About page's three key moments). Each spot keeps its `PhotoPlaceholder` until a photo
+  is saved. Gallery placeholders already switch to uploaded photos via Gallery, so no change.
+- **Two managers outside `AdminContentManager`** (`AdminTeamManager`, `AdminPagePhotos`):
+  nested tags/people and fixed spots don't fit its flat draft/live list. They reuse `AdminField`
+  and `validateForm`. Uploads take a `folder` so team and page photos are kept apart in
+  Cloudinary; a replaced or removed photo is deleted there.
