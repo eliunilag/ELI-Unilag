@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import FlipTag from "./FlipTag";
+import PhotoDeck from "./PhotoDeck";
 
 type LeadershipTagProps = {
   label: string;
@@ -11,8 +12,8 @@ type LeadershipTagProps = {
 
 // A conference-style name tag, reusing the home page's .tag styles.
 // The coloured strip shows the team or role, then each name. When anyone on
-// the tag has a photo, the tag becomes a flip card: big overlapping printed
-// snapshots (like the Gallery hero) on the front, the names on the back.
+// the tag has a photo, the tag becomes a flip card: a stack of big rounded
+// photos on the front (tap to switch who's in front), the names on the back.
 export default function LeadershipTag({
   label,
   color,
@@ -21,7 +22,7 @@ export default function LeadershipTag({
   size = "md",
 }: LeadershipTagProps) {
   const style = { "--c": color, ...(onColor ? { "--on": onColor } : {}) } as CSSProperties;
-  const withPhotos = people.filter((p) => p.imageUrl);
+  const withPhotos = people.flatMap((p) => (p.imageUrl ? [{ ...p, imageUrl: p.imageUrl }] : []));
 
   const names = people.map((person) => (
     <span key={person.name} className="leadership-tag__person">
@@ -46,32 +47,13 @@ export default function LeadershipTag({
       front={
         <>
           <span className="tag__hello">{label}</span>
-          <span
-            className="leadership-tag__photos"
-            style={{ "--n": withPhotos.length } as CSSProperties}
-          >
-            {withPhotos.map((person) => (
-              <img
-                key={person.name}
-                className="leadership-tag__photo"
-                src={person.imageUrl!}
-                alt={person.name}
-                loading="lazy"
-              />
-            ))}
-          </span>
-          <span className="leadership-flip__hint">
-            <span aria-hidden="true">↻</span> Tap to see names
-          </span>
+          <PhotoDeck people={withPhotos} />
         </>
       }
       back={
         <>
           <span className="tag__hello">{label}</span>
           {names}
-          <span className="leadership-flip__hint">
-            <span aria-hidden="true">↻</span> Tap to see photos
-          </span>
         </>
       }
     />
