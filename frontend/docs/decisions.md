@@ -407,3 +407,9 @@
   forward and the caption names them. The tag now turns over with its own "See names"/"See
   photos" button instead of the whole card being one button, since a button can't hold another.
   Team tags on `/team` use wider columns (min 270px) so their photos stay big too.
+- **Team photos are cropped to a fixed 4:5 frame, and the face turned away is hidden mid-flip**
+  (`feature/team-photo-fix`, after "some photos are blocking the names" on the live site). Live
+  photos are often taller than 4:5 (e.g. 1600×2400); with the photos in a grid cell, Chrome
+  stretched the frame but Safari let them spill over the name below. They're now absolutely
+  positioned in the frame. Safari also shows tilted children through `backface-visibility`, so
+  the hidden face gets `visibility: hidden` halfway through the flip.
