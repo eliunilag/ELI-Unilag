@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import OurCommunitySection from "@/components/OurCommunitySection";
+import VolunteerCallSection from "@/components/VolunteerCallSection";
 import JoinSection from "@/components/JoinSection";
 import "@/styles/about.css";
 
@@ -14,6 +15,7 @@ export default function TeamPage() {
   return (
     <div className="about-page">
       <OurCommunitySection />
+      <VolunteerCallSection />
       <JoinSection />
     </div>
   );

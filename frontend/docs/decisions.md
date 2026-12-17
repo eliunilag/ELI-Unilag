@@ -397,3 +397,7 @@
   duplicating them. Footer, mobile menu, "Meet the team" and the dashboard link point to `/team`.
 - **"Find your next step" has a fourth box, Our community** (orange accent): four across on
   desktop, two up to 1020px, one from 860px, so no box gets too narrow.
+- **"Join the ELi team" on the Our community page is a closed-call notice** (`VolunteerCallSection`):
+  the ELi 4.0 volunteers call has closed, so it shows a "Closed" stamp and points to the community
+  join section below instead of a form. Static text for now; when the next call opens, change the
+  copy and point the button at the application form.
