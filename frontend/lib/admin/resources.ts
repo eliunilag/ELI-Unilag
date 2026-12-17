@@ -1,4 +1,4 @@
-import type { AdminInput, AdminRecord, AdminResourceName } from "@/api/client";
+import type { AdminInput, AdminRecord, AdminResourceName, UploadFolder } from "@/api/client";
 import type {
   AdminAnnouncement,
   AdminEvent,
@@ -23,6 +23,8 @@ export type FieldConfig = {
   minLength?: number;
   maxLength?: number;
   options?: { value: string; label: string }[];
+  /** Image fields: the Cloudinary folder uploads go to (default "gallery"). */
+  folder?: UploadFolder;
 };
 
 export type FormValues = Record<string, string | boolean>;
@@ -425,7 +427,10 @@ const events: ResourceConfig<"events"> = {
 export const ADMIN_RESOURCES = { opportunities, announcements, gallery, events } as const;
 
 /** Per-field checks with plain-language messages, run before anything is sent. */
-export function validateForm(config: ResourceConfig, values: FormValues): Record<string, string> {
+export function validateForm(
+  config: Pick<ResourceConfig, "fields" | "validate">,
+  values: FormValues,
+): Record<string, string> {
   const errors: Record<string, string> = {};
   for (const field of config.fields) {
     if (field.type === "image" || field.type === "eventTimes" || field.type === "checkbox")

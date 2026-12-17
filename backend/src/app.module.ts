@@ -6,6 +6,8 @@ import { ContentModule } from "./content/content.module.js";
 import { DbModule } from "./db/db.module.js";
 import { EventsModule } from "./events/events.module.js";
 import { HealthController } from "./health.controller.js";
+import { PagePhotosModule } from "./page-photos/page-photos.js";
+import { TeamModule } from "./team/team.module.js";
 import { UploadsModule } from "./uploads/uploads.module.js";
 
 @Module({
@@ -17,6 +19,8 @@ import { UploadsModule } from "./uploads/uploads.module.js";
     UploadsModule,
     ContentModule,
     EventsModule,
+    TeamModule,
+    PagePhotosModule,
   ],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],

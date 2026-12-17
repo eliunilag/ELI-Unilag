@@ -9,7 +9,14 @@ import { adminAuth, ApiError } from "@/api/client";
 import type { SessionAdmin } from "@/types/content";
 
 export type AdminSection =
-  "overview" | "events" | "opportunities" | "announcements" | "gallery" | "account";
+  | "overview"
+  | "events"
+  | "opportunities"
+  | "announcements"
+  | "gallery"
+  | "team"
+  | "page-photos"
+  | "account";
 
 const NAV: { id: AdminSection; href: string; label: string }[] = [
   { id: "overview", href: "/admin", label: "Overview" },
@@ -17,6 +24,8 @@ const NAV: { id: AdminSection; href: string; label: string }[] = [
   { id: "opportunities", href: "/admin/opportunities", label: "Opportunities" },
   { id: "announcements", href: "/admin/announcements", label: "Announcements" },
   { id: "gallery", href: "/admin/gallery", label: "Gallery" },
+  { id: "team", href: "/admin/team", label: "Team" },
+  { id: "page-photos", href: "/admin/page-photos", label: "Page photos" },
   { id: "account", href: "/admin/account", label: "Account" },
 ];
 

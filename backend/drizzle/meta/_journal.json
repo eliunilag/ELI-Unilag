@@ -8,6 +8,20 @@
       "when": 1797334728410,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797473906405,
+      "tag": "0001_team_and_page_photos",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797473917326,
+      "tag": "0002_seed_team",
+      "breakpoints": true
     }
   ]
-}
+}

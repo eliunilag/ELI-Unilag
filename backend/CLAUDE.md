@@ -14,8 +14,9 @@ setup.
 ## Rules
 
 - **Scope:** admin login and the content the dashboard manages (Events, Opportunities,
-  Announcements, Gallery). Member accounts / sign-up / RSVP (Phase 2/3) are still draft in
-  `../docs/api-contract.md` — don't build them until the team agrees them there.
+  Announcements, Gallery, Team, Page photos). Member accounts / sign-up / RSVP (Phase 2/3)
+  are still draft in `../docs/api-contract.md` — don't build them until the team agrees them
+  there.
 - **Contract first:** any new or changed endpoint or response shape is updated in
   `../docs/api-contract.md` and `../frontend/types/content.ts` in the same change, and logged
   in `../frontend/docs/decisions.md`.

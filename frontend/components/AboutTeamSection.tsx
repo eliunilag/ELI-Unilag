@@ -1,84 +1,26 @@
 import Section from "./Section";
 import LeadershipTag from "./LeadershipTag";
+import { getTeam } from "@/api/client";
+import { FALLBACK_TEAM, tagColors } from "@/lib/team";
+import type { TeamGroup } from "@/types/content";
 
-const EXECUTIVES = [
-  { name: "Augusta Obi", role: "Chairperson", color: "var(--pink)", onColor: "var(--paper)" },
-  {
-    name: "Ramat Alabi",
-    role: "Vice Chair, Engagement",
-    color: "var(--purple)",
-    onColor: "var(--paper)",
-  },
-  { name: "Tahir Sofiat", role: "Vice Chair, Communications", color: "var(--teal)" },
-];
+// Names and photos are managed in the dashboard (/admin/team). If the API
+// can't be reached, the page shows the built-in list instead of an empty section.
+async function loadTeam(): Promise<TeamGroup[]> {
+  try {
+    const groups = await getTeam();
+    if (groups.length > 0) return groups;
+  } catch (error) {
+    console.error("[about] Couldn't load the team:", error);
+  }
+  return FALLBACK_TEAM;
+}
 
-const TEAMS: { team: string; lead: string; deputy?: string; color: string; onColor?: string }[] = [
-  {
-    team: "Operations",
-    lead: "Victory Abiodun-Omoniyi",
-    deputy: "Testimony Adeniyi",
-    color: "var(--peri)",
-  },
-  {
-    team: "Quality Control",
-    lead: "Munachi Ezeani",
-    deputy: "Oloko Khadijat Busayo",
-    color: "var(--purple)",
-    onColor: "var(--paper)",
-  },
-  {
-    team: "Training",
-    lead: "Naomi Bright-Oridami",
-    deputy: "Akpojotor Franca Oghenetejiri",
-    color: "var(--orange)",
-  },
-  {
-    team: "Sponsorship",
-    lead: "Eboseremen Olivia",
-    color: "var(--purple)",
-    onColor: "var(--paper)",
-  },
-  {
-    team: "External Relations",
-    lead: "Moyofade Okeowo",
-    deputy: "Zainab Adebayo",
-    color: "var(--teal)",
-  },
-  {
-    team: "Design",
-    lead: "Ayo-Vaughan Omotola",
-    deputy: "Ibukun Olayode",
-    color: "var(--pink)",
-    onColor: "var(--paper)",
-  },
-  {
-    team: "Content",
-    lead: "Obayemi Darasimi Jessie",
-    deputy: "Mercy Emmanuel Ugheoke",
-    color: "var(--pink)",
-    onColor: "var(--paper)",
-  },
-  {
-    team: "Marketing",
-    lead: "Chisom Grace Nwosu",
-    deputy: "Oluwaloseyi Farinde",
-    color: "var(--teal)",
-  },
-  {
-    team: "Logistics",
-    lead: "Akintibu Bisola",
-    deputy: "Oluwalola Esther",
-    color: "var(--yellow)",
-  },
-  {
-    team: "Web Development",
-    lead: "Peace (Ella) Udotong",
-    deputy: "Katrina Emegbagha",
-    color: "var(--yellow)",
-  },
-];
+export default async function AboutTeamSection() {
+  const groups = await loadTeam();
+  const executives = groups.filter((g) => g.kind === "executive");
+  const teams = groups.filter((g) => g.kind === "team");
 
-export default function AboutTeamSection() {
   return (
     <Section id="team" ariaLabelledBy="team-title" className="about-team">
       <div className="section__head">
@@ -88,34 +30,35 @@ export default function AboutTeamSection() {
         </h2>
       </div>
 
-      <ul className="about-team__execs">
-        {EXECUTIVES.map((exec) => (
-          <LeadershipTag
-            key={exec.name}
-            size="lg"
-            label={exec.role}
-            color={exec.color}
-            onColor={exec.onColor}
-            people={[{ name: exec.name }]}
-          />
-        ))}
-      </ul>
+      {executives.length > 0 && (
+        <ul className="about-team__execs">
+          {executives.map((group) => (
+            <LeadershipTag
+              key={group.id}
+              size="lg"
+              label={group.label}
+              {...tagColors(group.color)}
+              people={group.members}
+            />
+          ))}
+        </ul>
+      )}
 
-      <h3 className="about-team__subtitle">Our teams</h3>
-      <ul className="tags about-team__teams">
-        {TEAMS.map((team) => (
-          <LeadershipTag
-            key={team.team}
-            label={team.team}
-            color={team.color}
-            onColor={team.onColor}
-            people={[
-              { name: team.lead, role: "Lead" },
-              ...(team.deputy ? [{ name: team.deputy, role: "Deputy" }] : []),
-            ]}
-          />
-        ))}
-      </ul>
+      {teams.length > 0 && (
+        <>
+          <h3 className="about-team__subtitle">Our teams</h3>
+          <ul className="tags about-team__teams">
+            {teams.map((group) => (
+              <LeadershipTag
+                key={group.id}
+                label={group.label}
+                {...tagColors(group.color)}
+                people={group.members}
+              />
+            ))}
+          </ul>
+        </>
+      )}
     </Section>
   );
 }

@@ -29,6 +29,13 @@ announcements and gallery photos without editing code. This guide covers:
 - **Gallery photos** need a short description of what's in the photo. Screen-reader users hear
   that description instead of seeing the photo. Until the first photo is published, the Gallery
   page shows its coloured placeholder tiles.
+- **Team** edits the name tags in the About page's team section: the executive tags at the top
+  and one tag per team. Add any number of people to a tag, each with an optional photo; photos
+  show as overlapping printed snapshots. Use the ↑ ↓ buttons to change the order. There are no
+  drafts here: every change is live within a minute.
+- **Page photos** fills the fixed photo spots on the site (for now, the About page's three
+  "Key moments"). A spot shows its placeholder until you save a photo, and **Remove photo**
+  brings the placeholder back. Also live straight away.
 
 ## Adding an admin
 
@@ -76,7 +83,7 @@ From the Cloudinary dashboard, go to **API Keys** and copy these three values:
 - `CLOUDINARY_API_KEY`
 - `CLOUDINARY_API_SECRET`
 
-Photos are uploaded to the `eli/gallery` folder.
+Photos are uploaded to the `eli/gallery`, `eli/team` and `eli/pages` folders.
 
 ### 3. Google Calendar (events)
 

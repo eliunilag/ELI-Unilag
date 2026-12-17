@@ -2,10 +2,41 @@ import type { CSSProperties } from "react";
 import Section from "./Section";
 import Button from "./Button";
 import PhotoPlaceholder from "./PhotoPlaceholder";
+import { getPagePhotos } from "@/api/client";
+import type { PagePhoto, PagePhotos, PagePhotoSlot } from "@/types/content";
 
-// Photos for each moment are still being sourced by the team, so each row
-// shows a PhotoPlaceholder for now.
-export default function AboutMomentsSection() {
+// Each moment's photo is set in the dashboard (/admin/page-photos). Until one
+// is uploaded, or if the API can't be reached, the row shows a PhotoPlaceholder.
+async function loadPhotos(): Promise<PagePhotos> {
+  try {
+    return await getPagePhotos();
+  } catch (error) {
+    console.error("[about] Couldn't load page photos:", error);
+    return {};
+  }
+}
+
+function MomentPhoto({
+  photo,
+  label,
+  color,
+  onColor,
+}: {
+  photo: PagePhoto | undefined;
+  label: string;
+  color: string;
+  onColor?: string;
+}) {
+  if (!photo) return <PhotoPlaceholder label={label} color={color} onColor={onColor} />;
+  return (
+    <img className="about-moment__photo" src={photo.imageUrl} alt={photo.alt} loading="lazy" />
+  );
+}
+
+export default async function AboutMomentsSection() {
+  const photos = await loadPhotos();
+  const photo = (slot: PagePhotoSlot) => photos[slot];
+
   return (
     <Section id="journey" ariaLabelledBy="journey-title" className="about-moments">
       <div className="section__head">
@@ -18,7 +49,8 @@ export default function AboutMomentsSection() {
       {/* 1. Engineering Ladies Day */}
       <article className="about-moment">
         <div className="about-moment__media">
-          <PhotoPlaceholder
+          <MomentPhoto
+            photo={photo("about-eld")}
             label="Engineering Ladies Day"
             color="var(--pink)"
             onColor="var(--paper)"
@@ -69,7 +101,11 @@ export default function AboutMomentsSection() {
       {/* 2. Pad outreach */}
       <article className="about-moment about-moment--flip">
         <div className="about-moment__media">
-          <PhotoPlaceholder label="Secondary school pad outreach" color="var(--teal)" />
+          <MomentPhoto
+            photo={photo("about-outreach")}
+            label="Secondary school pad outreach"
+            color="var(--teal)"
+          />
           <span
             className="about-moment__badge"
             style={{ background: "var(--pink)", color: "var(--paper)" }}
@@ -101,7 +137,8 @@ export default function AboutMomentsSection() {
       {/* 3. Training and tech conference */}
       <article className="about-moment">
         <div className="about-moment__media">
-          <PhotoPlaceholder
+          <MomentPhoto
+            photo={photo("about-training")}
             label="Training and tech conference"
             color="var(--purple)"
             onColor="var(--paper)"

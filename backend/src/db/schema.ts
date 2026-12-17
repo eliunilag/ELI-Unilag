@@ -1,4 +1,13 @@
-import { boolean, date, pgEnum, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import {
+  boolean,
+  date,
+  integer,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+} from "drizzle-orm/pg-core";
 
 // Every piece of admin-managed content is either a draft (only visible in the
 // dashboard) or published (visible on the public site). The author can publish
@@ -81,8 +90,51 @@ export const eventDrafts = pgTable("event_drafts", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+// About page leadership tags. A group is one name tag (an executive role such
+// as "Chairperson", or a team such as "Design"); its members are the people on
+// it, each with an optional photo. Edits go live straight away (no drafts).
+export const teamGroupKind = pgEnum("team_group_kind", ["executive", "team"]);
+
+export const teamGroups = pgTable("team_groups", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  kind: teamGroupKind("kind").notNull(),
+  label: text("label").notNull(),
+  // One of the tokens.css colour names (pink, purple, teal, yellow, orange, peri).
+  color: text("color").notNull(),
+  sortOrder: integer("sort_order").notNull().default(0),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const teamMembers = pgTable("team_members", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  groupId: uuid("group_id")
+    .notNull()
+    .references(() => teamGroups.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  // e.g. "Lead", "Deputy"; empty for executive tags, where the tag itself names the role.
+  role: text("role"),
+  imageUrl: text("image_url"),
+  imagePublicId: text("image_public_id"),
+  sortOrder: integer("sort_order").notNull().default(0),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+// Fixed photo spots on the site (e.g. the About page's key moments). A missing
+// row means the spot still shows its placeholder.
+export const pagePhotos = pgTable("page_photos", {
+  slot: text("slot").primaryKey(),
+  imageUrl: text("image_url").notNull(),
+  imagePublicId: text("image_public_id"),
+  alt: text("alt").notNull(),
+  updatedById: uuid("updated_by_id").references(() => admins.id, { onDelete: "set null" }),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 export type Admin = typeof admins.$inferSelect;
 export type Opportunity = typeof opportunities.$inferSelect;
 export type Announcement = typeof announcements.$inferSelect;
 export type GalleryPhoto = typeof galleryPhotos.$inferSelect;
 export type EventDraft = typeof eventDrafts.$inferSelect;
+export type TeamGroup = typeof teamGroups.$inferSelect;
+export type TeamMember = typeof teamMembers.$inferSelect;
+export type PagePhoto = typeof pagePhotos.$inferSelect;
