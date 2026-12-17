@@ -23,6 +23,13 @@ const DESTINATIONS = [
     linkLabel: "Browse opportunities",
     color: "teal",
   },
+  {
+    title: "Our community",
+    description: "Meet the executives and team leads who make ELi happen.",
+    href: "/team",
+    linkLabel: "Meet the team",
+    color: "orange",
+  },
 ];
 
 export default function HomeHubSection() {
@@ -33,7 +40,7 @@ export default function HomeHubSection() {
           Find your next step
         </h2>
         <p className="section__lede">
-          Get to know ELi, find an event, or explore an opportunity for your next move.
+          Get to know ELi and its team, find an event, or explore an opportunity for your next move.
         </p>
       </div>
 
@@ -57,7 +64,7 @@ export default function HomeHubSection() {
         <p className="hub__welcome" id="departments">
           Women from every engineering department are welcome in ELi.
         </p>
-        <Link id="teams" href="/about#team">
+        <Link id="teams" href="/team">
           Meet the team <span aria-hidden="true">↗</span>
         </Link>
         <Link href="/about">

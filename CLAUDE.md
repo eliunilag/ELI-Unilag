@@ -47,7 +47,7 @@ unclaimed.
 | --- | --- | --- | --- |
 | Home | `/` | Built | — |
 | About | `/about` | Built | Tiara |
-| Team | `/team` | Placeholder | |
+| Our community | `/team` | Built (team tags from admin) | — |
 | Events | `/events` | Built | — |
 | Opportunities | `/opportunities` | Built (posts from admin) | — |
 | Resources | `/resources` | Placeholder | |
@@ -74,7 +74,7 @@ destination, so there is no separate Programs page.
 
 **Admin dashboard** (approved 2026-12-15, built alongside Phase 1): admin-only login (no
 sign-up), drafts the author can publish themselves, for Events (synced with Google Calendar),
-Opportunities, Announcements and Gallery; plus Team (the About page's name tags and photos)
+Opportunities, Announcements and Gallery; plus Team (the Our community page's name tags and photos)
 and Page photos (fixed photo spots such as the About page's key moments), added 2026-12-17.
 See `docs/admin-dashboard.md`.
 

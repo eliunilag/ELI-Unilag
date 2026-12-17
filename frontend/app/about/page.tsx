@@ -6,7 +6,6 @@ import AboutVisionSection from "@/components/AboutVisionSection";
 import AboutWhatWeDoSection from "@/components/AboutWhatWeDoSection";
 import AboutValuesSection from "@/components/AboutValuesSection";
 import AboutMomentsSection from "@/components/AboutMomentsSection";
-import AboutTeamSection from "@/components/AboutTeamSection";
 import JoinSection from "@/components/JoinSection";
 import "@/styles/about.css";
 
@@ -26,7 +25,6 @@ export default function AboutPage() {
       <AboutWhatWeDoSection />
       <AboutValuesSection />
       <AboutMomentsSection />
-      <AboutTeamSection />
       <JoinSection />
     </div>
   );
