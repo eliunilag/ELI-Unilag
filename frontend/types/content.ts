@@ -73,6 +73,53 @@ export type AdminEvent = {
   updatedAt: string | null;
 };
 
+// ---------- About page: leadership tags and fixed photo spots ----------
+
+/** tokens.css colour names a name tag can use (backend/src/team/team.dto.ts). */
+export type TagColor = "pink" | "purple" | "teal" | "yellow" | "orange" | "peri";
+
+export type TeamMember = {
+  id: string;
+  name: string;
+  /** e.g. "Lead", "Deputy"; null on executive tags, where the tag names the role. */
+  role: string | null;
+  imageUrl: string | null;
+};
+
+export type TeamGroup = {
+  id: string;
+  kind: "executive" | "team";
+  label: string;
+  color: TagColor;
+  members: TeamMember[];
+};
+
+export type AdminTeamMember = TeamMember & {
+  groupId: string;
+  imagePublicId: string | null;
+  sortOrder: number;
+  updatedAt: string;
+};
+
+export type AdminTeamGroup = Omit<TeamGroup, "members"> & {
+  sortOrder: number;
+  updatedAt: string;
+  members: AdminTeamMember[];
+};
+
+/** Fixed photo spots on the site (backend/src/page-photos/page-photos.ts). */
+export type PagePhotoSlot = "about-eld" | "about-outreach" | "about-training";
+export type PagePhoto = { imageUrl: string; alt: string };
+/** Public shape: only spots that have a photo are present. */
+export type PagePhotos = Partial<Record<PagePhotoSlot, PagePhoto>>;
+
+export type AdminPagePhotoSlot = {
+  slot: PagePhotoSlot;
+  label: string;
+  page: string;
+  photo: (PagePhoto & { updatedAt: string }) | null;
+};
+
 export type SessionAdmin = { id: string; email: string; name: string };
 
 export type UploadedImage = {

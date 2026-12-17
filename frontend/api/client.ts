@@ -4,13 +4,21 @@ import type {
   AdminEvent,
   AdminGalleryPhoto,
   AdminOpportunity,
+  AdminPagePhotoSlot,
+  AdminTeamGroup,
+  AdminTeamMember,
   Announcement,
   GalleryPhoto,
   Opportunity,
+  PagePhotos,
+  PagePhotoSlot,
   SessionAdmin,
+  TagColor,
+  TeamGroup,
   UploadedImage,
 } from "@/types/content";
 import { mockAnnouncements, mockGalleryPhotos, mockOpportunities } from "./mock/content";
+import { mockPagePhotos, mockTeam } from "./mock/team";
 
 // The ONE place the website talks to the ELi API (see root CLAUDE.md "API rules").
 //
@@ -50,7 +58,7 @@ async function readError(res: Response): Promise<ApiError> {
 
 // ---------- Public, read-only (server side) ----------
 
-async function getPublic<T extends unknown[]>(path: string, mock: T): Promise<T> {
+async function getPublic<T>(path: string, mock: T, empty: T): Promise<T> {
   if (useMocks) return mock;
   try {
     const base = process.env.API_BASE_URL;
@@ -63,16 +71,19 @@ async function getPublic<T extends unknown[]>(path: string, mock: T): Promise<T>
     // the deploy: start empty, and the page refreshes within a minute.
     if (process.env.NEXT_PHASE === "phase-production-build") {
       console.warn(`[api] ${path} unavailable during build; starting empty.`, error);
-      return [] as unknown as T;
+      return empty;
     }
     throw error;
   }
 }
 
-export const getOpportunities = () => getPublic<Opportunity[]>("/opportunities", mockOpportunities);
+export const getOpportunities = () =>
+  getPublic<Opportunity[]>("/opportunities", mockOpportunities, []);
 export const getAnnouncements = () =>
-  getPublic<Announcement[]>("/announcements", mockAnnouncements);
-export const getGalleryPhotos = () => getPublic<GalleryPhoto[]>("/gallery", mockGalleryPhotos);
+  getPublic<Announcement[]>("/announcements", mockAnnouncements, []);
+export const getGalleryPhotos = () => getPublic<GalleryPhoto[]>("/gallery", mockGalleryPhotos, []);
+export const getTeam = () => getPublic<TeamGroup[]>("/team", mockTeam, []);
+export const getPagePhotos = () => getPublic<PagePhotos>("/page-photos", mockPagePhotos, {});
 
 // ---------- Admin (browser, via the /api proxy) ----------
 
@@ -143,9 +154,68 @@ export const adminContent = {
     }),
   remove: (resource: AdminResourceName, id: string) =>
     adminRequest<void>(`/admin/${resource}/${encodeURIComponent(id)}`, { method: "DELETE" }),
-  uploadImage(file: File) {
+  uploadImage(file: File, folder: UploadFolder = "gallery") {
     const form = new FormData();
     form.append("file", file);
-    return adminRequest<UploadedImage>("/admin/uploads/image", { method: "POST", body: form });
+    return adminRequest<UploadedImage>(`/admin/uploads/image?folder=${folder}`, {
+      method: "POST",
+      body: form,
+    });
   },
+};
+
+/** Cloudinary folder an upload goes to (backend/src/uploads/cloudinary.service.ts). */
+export type UploadFolder = "gallery" | "team" | "pages";
+
+export type TeamGroupInput = { kind?: TeamGroup["kind"]; label?: string; color?: TagColor };
+export type TeamMemberInput = {
+  groupId?: string;
+  name?: string;
+  role?: string | null;
+  imageUrl?: string | null;
+  imagePublicId?: string | null;
+};
+type Direction = "up" | "down";
+
+/** About page leadership tags. Changes go live straight away (no drafts). */
+export const adminTeam = {
+  list: () => adminRequest<AdminTeamGroup[]>("/admin/team"),
+  createGroup: (input: TeamGroupInput) =>
+    adminRequest<AdminTeamGroup>("/admin/team/groups", { method: "POST", body: json(input) }),
+  updateGroup: (id: string, input: TeamGroupInput) =>
+    adminRequest<AdminTeamGroup>(`/admin/team/groups/${id}`, {
+      method: "PATCH",
+      body: json(input),
+    }),
+  removeGroup: (id: string) => adminRequest<void>(`/admin/team/groups/${id}`, { method: "DELETE" }),
+  moveGroup: (id: string, direction: Direction) =>
+    adminRequest<void>(`/admin/team/groups/${id}/move`, {
+      method: "POST",
+      body: json({ direction }),
+    }),
+  createMember: (input: TeamMemberInput) =>
+    adminRequest<AdminTeamMember>("/admin/team/members", { method: "POST", body: json(input) }),
+  updateMember: (id: string, input: TeamMemberInput) =>
+    adminRequest<AdminTeamMember>(`/admin/team/members/${id}`, {
+      method: "PATCH",
+      body: json(input),
+    }),
+  removeMember: (id: string) =>
+    adminRequest<void>(`/admin/team/members/${id}`, { method: "DELETE" }),
+  moveMember: (id: string, direction: Direction) =>
+    adminRequest<void>(`/admin/team/members/${id}/move`, {
+      method: "POST",
+      body: json({ direction }),
+    }),
+};
+
+/** Fixed photo spots (e.g. the About page's key moments). Changes go live straight away. */
+export const adminPagePhotos = {
+  list: () => adminRequest<AdminPagePhotoSlot[]>("/admin/page-photos"),
+  set: (
+    slot: PagePhotoSlot,
+    input: { imageUrl: string; imagePublicId: string | null; alt: string },
+  ) => adminRequest<void>(`/admin/page-photos/${slot}`, { method: "PUT", body: json(input) }),
+  clear: (slot: PagePhotoSlot) =>
+    adminRequest<void>(`/admin/page-photos/${slot}`, { method: "DELETE" }),
 };

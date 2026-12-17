@@ -98,7 +98,7 @@ export default function AdminField({ field, values, error, onChange }: AdminFiel
               setUploading(true);
               setUploadError("");
               try {
-                const uploaded = await adminContent.uploadImage(file);
+                const uploaded = await adminContent.uploadImage(file, field.folder);
                 onChange({ imageUrl: uploaded.imageUrl, imagePublicId: uploaded.imagePublicId });
               } catch (err) {
                 setUploadError((err as Error).message);
