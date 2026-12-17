@@ -264,13 +264,13 @@ export default function AdminTeamManager() {
       <div>
         <h2 className="admin__subtitle">Team</h2>
         <p className="admin__muted">
-          The name tags in the About page&rsquo;s team section. Add any number of people to a tag;
-          their photos overlap like printed snapshots. Changes go live straight away (the page
-          refreshes within a minute).
+          The name tags on the Our community page. Add any number of people to a tag; their photos
+          overlap like printed snapshots. Changes go live straight away (the page refreshes within a
+          minute).
         </p>
       </div>
       <div className="admin-manager__actions">
-        <Button variant="paper" size="sm" href="/about#team" target="_blank" rel="noopener">
+        <Button variant="paper" size="sm" href="/team" target="_blank" rel="noopener">
           View on the site
         </Button>
       </div>

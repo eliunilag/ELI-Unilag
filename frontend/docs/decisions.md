@@ -388,3 +388,16 @@
 - **About header is a photo spot** (`about-hero`, under Page photos) for the ELi team in merch,
   replacing the sticker board; it shows a PhotoPlaceholder until a photo is saved. Two of the
   board's stickers stay, peeking over the frame's corners, to keep the page's sticker style.
+
+## Our community page (`feature/team-page`)
+
+- **The team tags moved from About to their own page, `/team` ("Our community")**, requested
+  2026-12-17. `AboutTeamSection` became `OurCommunitySection` (h1 now it leads a page). The
+  tag styles stay in `about.css`, so the page reuses the `.about-page` wrapper instead of
+  duplicating them. Footer, mobile menu, "Meet the team" and the dashboard link point to `/team`.
+- **"Find your next step" has a fourth box, Our community** (orange accent): four across on
+  desktop, two up to 1020px, one from 860px, so no box gets too narrow.
+- **"Join the ELi team" on the Our community page is a closed-call notice** (`VolunteerCallSection`):
+  the ELi 4.0 volunteers call has closed, so it shows a "Closed" stamp and points to the community
+  join section below instead of a form. Static text for now; when the next call opens, change the
+  copy and point the button at the application form.

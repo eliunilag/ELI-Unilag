@@ -33,8 +33,8 @@ gallery and other destinations. `/programs` redirects to `/events`; the other pl
 are listed in [`CLAUDE.md`](CLAUDE.md)'s page-ownership table with their current status.
 
 **Admin dashboard** (`/admin`): admins log in and publish Events (synced with Google
-Calendar), Opportunities, Announcements and Gallery photos, and edit the About page's team
-tags and page photos — see
+Calendar), Opportunities, Announcements and Gallery photos, and edit the Our community page's
+team tags and page photos — see
 [`docs/admin-dashboard.md`](docs/admin-dashboard.md).
 
 **Phase 2 (member auth/onboarding) and Phase 3 (feed/profile/RSVP)** have not been started.

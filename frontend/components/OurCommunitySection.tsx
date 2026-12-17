@@ -4,8 +4,9 @@ import { getTeam } from "@/api/client";
 import { FALLBACK_TEAM, tagColors } from "@/lib/team";
 import type { TeamGroup } from "@/types/content";
 
-// Names and photos are managed in the dashboard (/admin/team). If the API
-// can't be reached, the page shows the built-in list instead of an empty section.
+// The Our community page (/team): the executive and team tags. Names and photos
+// are managed in the dashboard (/admin/team). If the API can't be reached, the
+// page shows the built-in list instead of an empty section.
 async function loadTeam(): Promise<TeamGroup[]> {
   try {
     const groups = await getTeam();
@@ -16,7 +17,7 @@ async function loadTeam(): Promise<TeamGroup[]> {
   return FALLBACK_TEAM;
 }
 
-export default async function AboutTeamSection() {
+export default async function OurCommunitySection() {
   const groups = await loadTeam();
   const executives = groups.filter((g) => g.kind === "executive");
   const teams = groups.filter((g) => g.kind === "team");
@@ -24,10 +25,14 @@ export default async function AboutTeamSection() {
   return (
     <Section id="team" ariaLabelledBy="team-title" className="about-team">
       <div className="section__head">
-        <p className="about-eyebrow">Our team</p>
-        <h2 className="display" id="team-title">
+        <p className="about-eyebrow">Our community</p>
+        <h1 className="display" id="team-title">
           Passionate, driven and committed
-        </h2>
+        </h1>
+        <p className="section__lede">
+          Meet the executives and team leads who run ELi. Tap a tag with photos to see who&rsquo;s
+          who.
+        </p>
       </div>
 
       {executives.length > 0 && (

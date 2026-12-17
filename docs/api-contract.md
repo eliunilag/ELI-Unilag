@@ -4,7 +4,8 @@ This file describes the ELi API (`backend/`) that the website (`frontend/`) talk
 
 - **Agreed and built:** the admin dashboard and the public content it publishes (Opportunities,
   Announcements, Gallery, Events). This was approved by the team lead on 2026-12-15. The
-  About page's Team tags and fixed page photos were added on 2026-12-17.
+  Team tags (now on the Our community page, `/team`) and fixed page photos were added on
+  2026-12-17.
 - **Still draft:** the member features planned for Phase 2/3 (member sign-up, profiles, RSVP).
   These are at the bottom, marked **(draft)**. Don't build against them until the team agrees
   them.

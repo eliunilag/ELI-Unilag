@@ -486,7 +486,7 @@ a {
 /* Homepage hub */
 .hub__destinations {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(16px, 2.5vw, 32px);
   margin-top: clamp(36px, 5vw, 56px);
 }
@@ -507,6 +507,7 @@ a {
 }
 .hub__destination--purple { --hub-accent: var(--purple); }
 .hub__destination--teal { --hub-accent: var(--teal); }
+.hub__destination--orange { --hub-accent: var(--orange); }
 .hub__destination-title {
   font: 700 clamp(24px, 3vw, 34px)/1.1 var(--text);
 }
@@ -926,6 +927,9 @@ a {
 @media (max-width: 1020px) {
   .socials {
     grid-template-columns: repeat(2, auto);
+  }
+  .hub__destinations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

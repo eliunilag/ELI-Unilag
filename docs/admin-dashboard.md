@@ -29,7 +29,7 @@ announcements and gallery photos without editing code. This guide covers:
 - **Gallery photos** need a short description of what's in the photo. Screen-reader users hear
   that description instead of seeing the photo. Until the first photo is published, the Gallery
   page shows its coloured placeholder tiles.
-- **Team** edits the name tags in the About page's team section: the executive tags at the top
+- **Team** edits the name tags on the Our community page (`/team`): the executive tags at the top
   and one tag per team. Add any number of people to a tag, each with an optional photo; photos
   show as overlapping printed snapshots. Use the ↑ ↓ buttons to change the order. There are no
   drafts here: every change is live within a minute.

@@ -6,7 +6,7 @@ const FOOTER_LINKS = [
   { href: "/about", label: "About ELi" },
   { href: "/events", label: "Events" },
   { href: "/opportunities", label: "Opportunities" },
-  { href: "/about#team", label: "Our community" },
+  { href: "/team", label: "Our community" },
   { href: "/updates", label: "Announcements" },
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact" },
