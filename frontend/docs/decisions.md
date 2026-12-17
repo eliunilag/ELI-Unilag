@@ -378,3 +378,7 @@
 - **Footer social links say what's posted on each app** (icon, name, one line), under a "Come
   say hi online" heading with a gently bobbing arrow. The arrow is a CSS animation, so the
   global reduced-motion rule stops it. One column at 420px and below, two up to 860px.
+- **Footer and mobile menu list built pages only.** "Our community" now opens `/about#team`
+  (the team lives on About). Resources and Sponsors are hidden until those pages are built;
+  their placeholder routes still exist. Resources needs the team lead's go-ahead first, since a
+  learning library is out of scope.

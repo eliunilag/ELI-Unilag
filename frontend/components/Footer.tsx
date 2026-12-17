@@ -1,14 +1,14 @@
 import Link from "next/link";
 
+// Only pages that are built. Resources and Sponsors come back here once those
+// pages exist (see frontend/docs/decisions.md).
 const FOOTER_LINKS = [
   { href: "/about", label: "About ELi" },
   { href: "/events", label: "Events" },
   { href: "/opportunities", label: "Opportunities" },
-  { href: "/resources", label: "Resources" },
-  { href: "/team", label: "Our community" },
+  { href: "/about#team", label: "Our community" },
   { href: "/updates", label: "Announcements" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/sponsors", label: "Sponsors" },
   { href: "/contact", label: "Contact" },
 ];
 
