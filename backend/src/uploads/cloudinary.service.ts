@@ -2,7 +2,13 @@ import { Injectable, Logger, ServiceUnavailableException } from "@nestjs/common"
 import { v2 as cloudinary, type UploadApiResponse } from "cloudinary";
 import { cloudinaryConfig } from "../config.js";
 
-const FOLDER = "eli/gallery";
+/** Where each kind of upload is stored in Cloudinary. */
+export const UPLOAD_FOLDERS = {
+  gallery: "eli/gallery",
+  team: "eli/team",
+  pages: "eli/pages",
+} as const;
+export type UploadFolder = keyof typeof UPLOAD_FOLDERS;
 
 export type UploadedImage = {
   imageUrl: string;
@@ -27,7 +33,7 @@ export class CloudinaryService {
     }
   }
 
-  async uploadImage(buffer: Buffer): Promise<UploadedImage> {
+  async uploadImage(buffer: Buffer, folder: UploadFolder = "gallery"): Promise<UploadedImage> {
     if (!this.config) {
       throw new ServiceUnavailableException(
         "Photo uploads aren't set up yet. Ask the tech team to add the Cloudinary keys.",
@@ -35,7 +41,7 @@ export class CloudinaryService {
     }
     const result = await new Promise<UploadApiResponse>((resolve, reject) => {
       cloudinary.uploader
-        .upload_stream({ folder: FOLDER, resource_type: "image" }, (error, res) =>
+        .upload_stream({ folder: UPLOAD_FOLDERS[folder], resource_type: "image" }, (error, res) =>
           error || !res ? reject(error ?? new Error("Empty upload response")) : resolve(res),
         )
         .end(buffer);
@@ -58,7 +64,7 @@ export class CloudinaryService {
 
   /** Best effort: a failed cleanup shouldn't block the admin's delete. */
   async deleteImage(publicId: string): Promise<void> {
-    if (!this.config || !publicId.startsWith(`${FOLDER}/`)) return;
+    if (!this.config || !publicId.startsWith("eli/")) return;
     try {
       await cloudinary.uploader.destroy(publicId);
     } catch (error) {
@@ -66,7 +72,7 @@ export class CloudinaryService {
     }
   }
 
-  /** Gallery photos must be images this account uploaded, not arbitrary links. */
+  /** Site photos must be images this account uploaded, not arbitrary links. */
   isOwnImageUrl(url: string): boolean {
     if (!this.config) return false;
     return url.startsWith(`https://res.cloudinary.com/${this.config.cloudName}/image/upload/`);
