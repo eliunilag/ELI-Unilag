@@ -858,17 +858,84 @@ a {
 }
 .footer__bottom {
   display: flex;
+  flex-wrap: wrap;
   grid-column: 1 / -1;
   align-items: center;
   justify-content: space-between;
   gap: 16px 28px;
-  padding-top: 12px;
+  padding-top: 20px;
   border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
 }
+/* Social links: a little heading with a bobbing arrow pointing at them, then
+   each app with its icon and a line about what's posted there. */
+.footer__socials-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  flex-basis: 100%;
+  font: 400 26px/1.1 var(--display);
+  color: var(--pink);
+}
+.footer__socials-arrow {
+  display: inline-block;
+  font-family: var(--text);
+  font-size: 24px;
+  animation: nudge 1.4s ease-in-out infinite;
+}
 .footer__socials {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 20px;
+  flex-basis: 100%;
+}
+.footer__social {
+  gap: 12px;
+  padding: 6px 0;
+  text-decoration: none;
+}
+/* .footer img sizes the logo; the icons need the extra class to override it. */
+.footer .footer__social-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  transition: rotate 0.25s var(--spring);
+}
+@media (hover: hover) {
+  .footer__social:hover .footer__social-icon {
+    rotate: -10deg;
+  }
+  .footer__social:hover .footer__social-name {
+    text-decoration: underline;
+    text-decoration-color: var(--pink);
+  }
+}
+.footer__social:active .footer__social-icon {
+  rotate: -10deg;
+}
+.footer__social-text {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
+  flex-direction: column;
+  min-width: 0;
+}
+.footer__social-name {
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.footer__social-blurb {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+@keyframes nudge {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 5px 5px;
+  }
 }
 .footer__small {
   margin: 0;
@@ -893,6 +960,9 @@ a {
 }
 
 @media (max-width: 860px) {
+  .footer__socials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .nav {
     gap: 10px;
     padding-block: 10px;
@@ -1041,6 +1111,16 @@ a {
   }
   .footer__nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer__socials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .footer__socials {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

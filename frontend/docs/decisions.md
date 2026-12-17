@@ -366,3 +366,15 @@
   nested tags/people and fixed spots don't fit its flat draft/live list. They reuse `AdminField`
   and `validateForm`. Uploads take a `folder` so team and page photos are kept apart in
   Cloudinary; a replaced or removed photo is deleted there.
+
+## Home links and footer (`feature/nav-footer-links`)
+
+- **"Latest updates" is now "Announcements"** everywhere it's shown (home links, footer, mobile
+  menu, the page's heading and tab title), matching the dashboard's Announcements section. The
+  route stays `/updates` so existing links keep working.
+- **Home "More about ELi" links:** "Meet the team" goes to `/about#team` (the team now lives on
+  About), and "Browse resources" became "Announcements"; the old "Latest updates" link was the
+  same page, so it was dropped rather than shown twice.
+- **Footer social links say what's posted on each app** (icon, name, one line), under a "Come
+  say hi online" heading with a gently bobbing arrow. The arrow is a CSS animation, so the
+  global reduced-motion rule stops it. One column at 420px and below, two up to 860px.

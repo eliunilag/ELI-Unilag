@@ -15,7 +15,7 @@ const NAV_LINKS = [
   { href: "/gallery", label: "Gallery" },
   { href: "/resources", label: "Resources" },
   { href: "/team", label: "Our community" },
-  { href: "/updates", label: "Latest updates" },
+  { href: "/updates", label: "Announcements" },
   { href: "/contact", label: "Contact" },
 ];
 
