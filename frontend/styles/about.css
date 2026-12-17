@@ -444,6 +444,16 @@
 .about-page .leadership-flip__face--back {
   transform: rotateY(180deg);
 }
+/* backface-visibility alone isn't enough in Safari: the tilted photos on the
+   front show through the back. So the face turned away is also hidden,
+   switching halfway through the 0.6s flip. */
+.about-page .leadership-flip__face {
+  transition: visibility 0s linear 0.3s;
+}
+.about-page .leadership-flip--flipped .leadership-flip__face:not(.leadership-flip__face--back),
+.about-page .leadership-flip:not(.leadership-flip--flipped) .leadership-flip__face--back {
+  visibility: hidden;
+}
 
 /* The button at the foot of each face that turns the tag over */
 .about-page .leadership-flip__toggle {
@@ -488,7 +498,8 @@
 }
 .about-page .photo-deck__stack {
   position: relative;
-  display: grid;
+  display: block;
+  flex: none;
   width: min(76%, 300px);
   aspect-ratio: 4 / 5;
   margin-top: calc((var(--n) - 1) * 4%);
@@ -502,8 +513,12 @@
 .about-page button.photo-deck__stack {
   cursor: pointer;
 }
+/* Each photo is cropped to the stack's 4:5 frame (absolutely positioned, so a
+   tall or wide photo can't stretch the frame or spill over the name below;
+   Safari otherwise lets it overflow). */
 .about-page .photo-deck__photo {
-  grid-area: 1 / 1;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
