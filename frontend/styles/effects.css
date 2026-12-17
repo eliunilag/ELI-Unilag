@@ -858,6 +858,7 @@ a {
 }
 .footer__bottom {
   display: flex;
+  flex-wrap: wrap;
   grid-column: 1 / -1;
   align-items: center;
   justify-content: space-between;
@@ -865,10 +866,55 @@ a {
   padding-top: 12px;
   border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
 }
+/* Social links: one compact row of icons after a small "Say hi →" with a
+   gently nudging arrow. Same on every screen size. */
 .footer__socials {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 20px;
+  align-items: center;
+  gap: 4px 10px;
+}
+.footer__socials-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 4px;
+  font: 400 22px/1 var(--display);
+  color: var(--pink);
+}
+.footer__socials-arrow {
+  display: inline-block;
+  font-family: var(--text);
+  font-size: 20px;
+  animation: nudge 1.4s ease-in-out infinite;
+}
+.footer__social {
+  justify-content: center;
+  min-width: 44px;
+  text-decoration: none;
+}
+/* .footer img sizes the logo; the icons need the extra class to override it. */
+.footer .footer__social-icon {
+  width: 40px;
+  height: 40px;
+  transition: rotate 0.25s var(--spring);
+}
+@media (hover: hover) {
+  .footer__social:hover .footer__social-icon {
+    rotate: -10deg;
+  }
+}
+.footer__social:active .footer__social-icon {
+  rotate: -10deg;
+}
+@keyframes nudge {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 4px 0;
+  }
 }
 .footer__small {
   margin: 0;

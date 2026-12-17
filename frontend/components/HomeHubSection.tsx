@@ -57,17 +57,14 @@ export default function HomeHubSection() {
         <p className="hub__welcome" id="departments">
           Women from every engineering department are welcome in ELi.
         </p>
-        <Link id="teams" href="/team">
+        <Link id="teams" href="/about#team">
           Meet the team <span aria-hidden="true">↗</span>
         </Link>
         <Link href="/about">
           About ELi <span aria-hidden="true">↗</span>
         </Link>
-        <Link href="/resources">
-          Browse resources <span aria-hidden="true">↗</span>
-        </Link>
         <Link href="/updates">
-          Latest updates <span aria-hidden="true">↗</span>
+          Announcements <span aria-hidden="true">↗</span>
         </Link>
       </nav>
     </Section>

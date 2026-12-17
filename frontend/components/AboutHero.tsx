@@ -1,23 +1,23 @@
-import type { CSSProperties } from "react";
 import Section from "./Section";
+import PhotoPlaceholder from "./PhotoPlaceholder";
+import { getPagePhotos } from "@/api/client";
+import type { PagePhoto } from "@/types/content";
 
-// Decorative stickers on the graph-paper board. Purely visual (aria-hidden),
-// so the words repeat ideas already in the page copy.
-const STICKERS = [
-  { src: "/assets/img/gear-pink.svg", className: "about-hero__sticker--gear" },
-  { src: "/assets/img/sparkle-fat.svg", className: "about-hero__sticker--sparkle" },
-  { src: "/assets/img/hardhat.svg", className: "about-hero__sticker--hardhat" },
-  { src: "/assets/img/goggles.svg", className: "about-hero__sticker--goggles" },
-];
+// The header photo (the ELi team in merch) is set in the dashboard under
+// Page photos ("about-hero"). Until then, or if the API can't be reached,
+// the frame shows a PhotoPlaceholder.
+async function loadPhoto(): Promise<PagePhoto | undefined> {
+  try {
+    return (await getPagePhotos())["about-hero"];
+  } catch (error) {
+    console.error("[about] Couldn't load the header photo:", error);
+    return undefined;
+  }
+}
 
-const WORDS: { text: string; color: string }[] = [
-  { text: "Educate", color: "var(--yellow)" },
-  { text: "Empower", color: "var(--pink)" },
-  { text: "Build", color: "var(--teal)" },
-  { text: "Lead", color: "var(--purple)" },
-];
+export default async function AboutHero() {
+  const photo = await loadPhoto();
 
-export default function AboutHero() {
   return (
     <Section id="about-hero" ariaLabelledBy="about-hero-title" className="about-hero">
       <div className="about-hero__copy">
@@ -31,22 +31,26 @@ export default function AboutHero() {
         </p>
       </div>
 
-      <div className="about-hero__board" aria-hidden="true">
-        {STICKERS.map((sticker) => (
-          <img
-            key={sticker.src}
-            className={`about-hero__sticker ${sticker.className}`}
-            src={sticker.src}
-            alt=""
+      <div className="about-hero__photo">
+        {photo ? (
+          <img className="about-hero__img" src={photo.imageUrl} alt={photo.alt} />
+        ) : (
+          <PhotoPlaceholder
+            label="ELi team in merch"
+            color="var(--purple)"
+            onColor="var(--paper)"
           />
-        ))}
-        <ul className="about-hero__words">
-          {WORDS.map((word) => (
-            <li key={word.text} className="chip" style={{ "--c": word.color } as CSSProperties}>
-              {word.text}
-            </li>
-          ))}
-        </ul>
+        )}
+        <img
+          className="about-hero__sticker about-hero__sticker--gear"
+          src="/assets/img/gear-pink.svg"
+          alt=""
+        />
+        <img
+          className="about-hero__sticker about-hero__sticker--sparkle"
+          src="/assets/img/sparkle-fat.svg"
+          alt=""
+        />
       </div>
     </Section>
   );

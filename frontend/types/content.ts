@@ -108,7 +108,7 @@ export type AdminTeamGroup = Omit<TeamGroup, "members"> & {
 };
 
 /** Fixed photo spots on the site (backend/src/page-photos/page-photos.ts). */
-export type PagePhotoSlot = "about-eld" | "about-outreach" | "about-training";
+export type PagePhotoSlot = "about-hero" | "about-eld" | "about-outreach" | "about-training";
 export type PagePhoto = { imageUrl: string; alt: string };
 /** Public shape: only spots that have a photo are present. */
 export type PagePhotos = Partial<Record<PagePhotoSlot, PagePhoto>>;

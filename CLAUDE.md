@@ -51,7 +51,7 @@ unclaimed.
 | Events | `/events` | Built | — |
 | Opportunities | `/opportunities` | Built (posts from admin) | — |
 | Resources | `/resources` | Placeholder | |
-| Latest updates | `/updates` | Built (posts from admin) | — |
+| Announcements | `/updates` | Built (posts from admin) | — |
 | Join us | `/join` | Placeholder | |
 | Gallery | `/gallery` | Built (photos from admin) | Tiara |
 | Sponsors | `/sponsors` | Placeholder | |

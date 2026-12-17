@@ -195,7 +195,7 @@ const announcements: ResourceConfig<"announcements"> = {
   name: "announcements",
   singular: "announcement",
   plural: "Announcements",
-  intro: "News for the Latest updates page, newest first.",
+  intro: "News for the Announcements page, newest first.",
   publicHref: "/updates",
   fields: [
     {

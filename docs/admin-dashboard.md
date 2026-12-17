@@ -33,8 +33,8 @@ announcements and gallery photos without editing code. This guide covers:
   and one tag per team. Add any number of people to a tag, each with an optional photo; photos
   show as overlapping printed snapshots. Use the ↑ ↓ buttons to change the order. There are no
   drafts here: every change is live within a minute.
-- **Page photos** fills the fixed photo spots on the site (for now, the About page's three
-  "Key moments"). A spot shows its placeholder until you save a photo, and **Remove photo**
+- **Page photos** fills the fixed photo spots on the site (for now, the About page's header photo of
+  the team in merch and its three "Key moments"). A spot shows its placeholder until you save a photo, and **Remove photo**
   brings the placeholder back. Also live straight away.
 
 ## Adding an admin
