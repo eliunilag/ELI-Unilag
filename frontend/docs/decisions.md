@@ -354,8 +354,11 @@
   the page's fallback if the API is down, so the section is never empty.
 - **No drafts for Team or Page photos.** They're small edits to existing content, not posts;
   a draft step would only add clicks. Changes go live (about a minute, the page cache).
-- **Photos overlap like the Gallery hero's printed snapshots**: tilted frames, overlap set in %
-  of the tag width so three fit on one row at any size (checked at 320px), wrapping after that.
+- **Tags with photos are flip cards** (feedback: photos looked tiny): big overlapping printed
+  snapshots on the front, names on the back. The whole card is one button (tap, click or
+  keyboard; no hover-flip, so touch and mouse behave the same), and only the face showing is
+  exposed to screen readers. Photo width shrinks with the count (`--n`) so they always stay on
+  one row; tags with no photos stay plain name tags.
 - **Page photos is a fixed list of spots** defined in `backend/src/page-photos/page-photos.ts`
   (the About page's three key moments). Each spot keeps its `PhotoPlaceholder` until a photo
   is saved. Gallery placeholders already switch to uploaded photos via Gallery, so no change.
