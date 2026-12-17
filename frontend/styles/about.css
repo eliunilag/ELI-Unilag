@@ -371,6 +371,8 @@
   font: 700 28px/1.2 var(--text);
 }
 .about-page .about-team__teams {
+  /* Wider than the home page's tags so the photos on them stay big */
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
   margin-top: 24px;
 }
 
@@ -396,7 +398,7 @@
 }
 
 /* Flip card: tags with photos. The li carries the tilt (like .tag), the
-   button turns over, and each face is styled like a .tag. Both faces sit in
+   inner box turns over, and each face is styled like a .tag. Both faces sit in
    the same grid cell, so the card is as tall as its taller face. */
 .about-page .leadership-flip {
   display: flex;
@@ -421,20 +423,8 @@
 .about-page .leadership-flip__inner {
   display: grid;
   width: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: 20px;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
   transform-style: preserve-3d;
   transition: transform 0.6s ease;
-}
-.about-page .leadership-flip__inner:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 6px;
 }
 .about-page .leadership-flip--flipped .leadership-flip__inner {
   transform: rotateY(180deg);
@@ -454,52 +444,110 @@
 .about-page .leadership-flip__face--back {
   transform: rotateY(180deg);
 }
-.about-page .leadership-flip__hint {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: auto;
-  padding: 10px 16px 14px;
-  color: var(--muted);
-  font-weight: 700;
-  font-size: 14px;
-}
 
-/* Photos on the front: big printed snapshots that overlap and tilt, like the
-   Gallery hero's stack. Width shrinks with the number of photos (--n) so they
-   always fit on one row: 1 photo ≈ 62% of the card, 2 ≈ 54%, 3 ≈ 39%. */
-.about-page .leadership-tag__photos {
+/* The button at the foot of each face that turns the tag over */
+.about-page .leadership-flip__toggle {
   display: flex;
-  flex: 1;
+  width: 100%;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
-  padding: 26px 14px 10px;
+  gap: 8px;
+  margin-top: auto;
+  padding: 10px 16px;
+  background: var(--c);
+  color: var(--on, var(--paper));
+  border: 0;
+  border-top: var(--line);
+  font: 700 15px/1.2 var(--text);
+  cursor: pointer;
 }
-.about-page .leadership-tag__photo {
-  width: min(62%, calc(140% / (var(--n, 1) + 0.6)));
+.about-page .leadership-flip__toggle:focus-visible,
+.about-page .photo-deck__stack:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -6px;
+}
+@media (hover: hover) {
+  .about-page .leadership-flip__toggle:hover {
+    text-decoration: underline;
+  }
+}
+.about-page .leadership-flip__toggle:active {
+  text-decoration: underline;
+}
+
+/* Photos on the front: a deck of big rounded photos. The one in front (--p
+   0) is whole; the others peek out behind it, up and to the right. Tapping
+   the stack moves the next person to the front. */
+.about-page .photo-deck {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 26px 18px 18px;
+}
+.about-page .photo-deck__stack {
+  position: relative;
+  display: grid;
+  width: min(76%, 300px);
   aspect-ratio: 4 / 5;
-  padding: 6px 6px 22px;
+  margin-top: calc((var(--n) - 1) * 4%);
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 20px;
+  /* Centre the photo together with the edges peeking out on the right */
+  translate: calc((var(--n) - 1) * -5%) 0;
+}
+.about-page button.photo-deck__stack {
+  cursor: pointer;
+}
+.about-page .photo-deck__photo {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   background: var(--paper);
   border: var(--line);
-  border-radius: 10px;
+  border-radius: 20px;
   box-shadow: var(--pop-sm);
-  rotate: -6deg;
+  z-index: calc(10 - var(--p));
+  rotate: calc(-2deg + var(--p) * 6deg);
+  translate: calc(var(--p) * 11%) calc(var(--p) * -5%);
+  transition:
+    rotate 0.4s var(--spring),
+    translate 0.4s var(--spring);
 }
-.about-page .leadership-tag__photo + .leadership-tag__photo {
-  margin-left: -14%;
+@media (hover: hover) {
+  .about-page button.photo-deck__stack:hover .photo-deck__photo {
+    rotate: calc(var(--p) * 8deg);
+  }
 }
-.about-page .leadership-tag__photo:nth-child(even) {
-  rotate: 5deg;
-  translate: 0 10px;
+.about-page button.photo-deck__stack:active .photo-deck__photo {
+  rotate: calc(var(--p) * 8deg);
 }
-.about-page .leadership-tag__photo:nth-child(3n) {
-  rotate: -2deg;
+.about-page .photo-deck__caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 18px;
+  text-align: center;
 }
-.about-page .leadership-tag--lg .leadership-tag__photos {
-  padding-top: 32px;
+.about-page .photo-deck__name {
+  font: 700 20px/1.2 var(--text);
 }
-
+.about-page .leadership-tag--lg .photo-deck__name {
+  font: 400 clamp(24px, 2.4vw, 30px)/1.1 var(--display);
+}
+.about-page .photo-deck__role {
+  color: var(--muted);
+  font-size: 15px;
+}
+.about-page .photo-deck__count {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
 
 /* ---------- Join the ELi team (volunteer call notice) ---------- */
 .about-page .about-volunteer__notice {

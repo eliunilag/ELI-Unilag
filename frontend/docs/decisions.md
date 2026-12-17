@@ -401,3 +401,9 @@
   the ELi 4.0 volunteers call has closed, so it shows a "Closed" stamp and points to the community
   join section below instead of a form. Static text for now; when the next call opens, change the
   copy and point the button at the application form.
+- **Team tag photos are a tap-to-switch deck** (`PhotoDeck`), replacing the overlapping
+  snapshots (feedback: the front photo hid the one behind, and they looked small on desktop). One
+  big rounded photo sits in front with the others peeking out; tapping it brings the next person
+  forward and the caption names them. The tag now turns over with its own "See names"/"See
+  photos" button instead of the whole card being one button, since a button can't hold another.
+  Team tags on `/team` use wider columns (min 270px) so their photos stay big too.

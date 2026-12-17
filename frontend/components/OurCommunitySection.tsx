@@ -30,8 +30,8 @@ export default async function OurCommunitySection() {
           Passionate, driven and committed
         </h1>
         <p className="section__lede">
-          Meet the executives and team leads who run ELi. Tap a tag with photos to see who&rsquo;s
-          who.
+          Meet the executives and team leads who run ELi. Tap a photo to switch who&rsquo;s in
+          front, or turn a tag over to see everyone&rsquo;s names.
         </p>
       </div>
 
