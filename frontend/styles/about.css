@@ -38,30 +38,26 @@
   color: var(--pink);
 }
 
-/* Graph-paper board, matching the home page's sticker sheet */
-.about-page .about-hero__board {
+/* Header photo (set under Page photos in the dashboard), in a chunky frame
+   with two stickers peeking over its corners. */
+.about-page .about-hero__photo {
   position: relative;
-  aspect-ratio: 1 / 1;
   width: 100%;
   max-width: 480px;
   margin-left: auto;
+}
+.about-page .about-hero__img {
+  display: block;
+}
+.about-page .about-hero__img,
+.about-page .about-hero__photo .photo-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
   border: var(--line);
   border-radius: 36px;
   box-shadow: var(--pop-lg);
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(var(--grid-major) 1.5px, transparent 1.5px),
-    linear-gradient(90deg, var(--grid-major) 1.5px, transparent 1.5px),
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size:
-    120px 120px,
-    120px 120px,
-    24px 24px,
-    24px 24px;
-  background-position: -2px -2px;
 }
-
 .about-page .about-hero__sticker {
   position: absolute;
   /* White sticker outline + hard shadow, same recipe as the home stickers */
@@ -69,52 +65,20 @@
     drop-shadow(0 2px 0 var(--paper)) drop-shadow(0 -2px 0 var(--paper))
     drop-shadow(3px 3px 0 var(--ink));
   animation: stick 0.55s var(--spring) backwards;
+  pointer-events: none;
 }
 .about-page .about-hero__sticker--gear {
-  width: 24%;
-  top: 8%;
-  left: 8%;
+  width: 22%;
+  top: -7%;
+  left: -6%;
   rotate: -12deg;
 }
 .about-page .about-hero__sticker--sparkle {
-  width: 16%;
-  top: 9%;
-  right: 12%;
+  width: 18%;
+  right: -4%;
+  bottom: -5%;
   rotate: 14deg;
   animation-delay: 0.1s;
-}
-.about-page .about-hero__sticker--hardhat {
-  width: 30%;
-  bottom: 8%;
-  left: 10%;
-  rotate: 8deg;
-  animation-delay: 0.2s;
-}
-.about-page .about-hero__sticker--goggles {
-  width: 28%;
-  bottom: 12%;
-  right: 8%;
-  rotate: -10deg;
-  animation-delay: 0.3s;
-}
-
-.about-page .about-hero__words {
-  position: absolute;
-  inset: 32% 10% auto;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-}
-.about-page .about-hero__words .chip {
-  font-family: var(--display);
-  font-size: clamp(20px, 2.4vw, 28px);
-}
-.about-page .about-hero__words .chip:nth-child(odd) {
-  rotate: -4deg;
-}
-.about-page .about-hero__words .chip:nth-child(even) {
-  rotate: 3deg;
 }
 
 /* ---------- Who we are ---------- */
@@ -578,9 +542,12 @@
   .about-page .about-moment {
     grid-template-columns: minmax(0, 1fr);
   }
-  .about-page .about-hero__board {
+  .about-page .about-hero__photo {
     max-width: 400px;
     margin-inline: auto;
+  }
+  .about-page .about-hero__img,
+  .about-page .about-hero__photo .photo-placeholder {
     border-radius: 28px;
     box-shadow: 6px 5px 0 var(--ink);
   }

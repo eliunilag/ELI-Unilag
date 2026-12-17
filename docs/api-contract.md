@@ -79,7 +79,7 @@ admin-only fields (who wrote it, its status).
 | TeamGroup | `id, kind, label, color, members: TeamMember[]`. `kind` is `executive` or `team`. `color` is one of `pink`, `purple`, `teal`, `yellow`, `orange`, `peri` (tokens.css names). |
 | TeamMember | `id, name, role?, imageUrl?`. `role` is e.g. "Lead" or "Deputy"; empty on executive tags. |
 | AdminTeamGroup / AdminTeamMember | the above plus `sortOrder, updatedAt`; members also `groupId, imagePublicId`. |
-| PagePhotos | `{ [slot]: { imageUrl, alt } }` for spots that have a photo. Slots: `about-eld`, `about-outreach`, `about-training`. |
+| PagePhotos | `{ [slot]: { imageUrl, alt } }` for spots that have a photo. Slots: `about-hero`, `about-eld`, `about-outreach`, `about-training`. |
 | AdminPagePhotoSlot | `slot, label, page, photo: { imageUrl, alt, updatedAt } \| null` |
 
 The website's own `EventItem` (in `frontend/types/events.ts`) is unchanged. The Events page

@@ -12,7 +12,8 @@ const FOOTER_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
-// Each social link says what you'll find there, not just the app's name.
+// Icon links, the same on every screen size. Each one's accessible name says
+// what's posted there, not just the app's name.
 const SOCIAL_LINKS = [
   {
     name: "Instagram",
@@ -67,13 +68,11 @@ export default function Footer() {
       </nav>
 
       <div className="footer__bottom">
-        <p className="footer__socials-title" id="footer-socials-title">
-          Come say hi online
-          <span className="footer__socials-arrow" aria-hidden="true">
-            ↘
+        <nav className="footer__socials" aria-label="ELi on social media">
+          <span className="footer__socials-title" aria-hidden="true">
+            Say hi
+            <span className="footer__socials-arrow">→</span>
           </span>
-        </p>
-        <nav className="footer__socials" aria-labelledby="footer-socials-title">
           {SOCIAL_LINKS.map((social) => (
             <a
               className="footer__social"
@@ -81,14 +80,10 @@ export default function Footer() {
               key={social.name}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${social.name}: ${social.blurb.toLowerCase()} (opens in a new tab)`}
+              title={social.name}
             >
               <img className="footer__social-icon" src={social.icon} alt="" />
-              <span className="footer__social-text">
-                <span className="footer__social-name">
-                  {social.name} <span aria-hidden="true">↗</span>
-                </span>
-                <span className="footer__social-blurb">{social.blurb}</span>
-              </span>
             </a>
           ))}
         </nav>

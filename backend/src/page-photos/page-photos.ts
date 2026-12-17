@@ -27,6 +27,7 @@ import { UploadsModule } from "../uploads/uploads.module.js";
 // Fixed photo spots on the site. Add a spot here, then render it on the page
 // with the same slot id (see frontend/lib/pagePhotos.ts).
 export const PAGE_PHOTO_SLOTS = [
+  { slot: "about-hero", label: "ELi team in merch", page: "About · Top of the page" },
   { slot: "about-eld", label: "Engineering Ladies Day", page: "About · Key moments" },
   { slot: "about-outreach", label: "Secondary school pad outreach", page: "About · Key moments" },
   { slot: "about-training", label: "Training & tech conference", page: "About · Key moments" },

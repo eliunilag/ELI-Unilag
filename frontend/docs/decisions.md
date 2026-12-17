@@ -382,3 +382,9 @@
   (the team lives on About). Resources and Sponsors are hidden until those pages are built;
   their placeholder routes still exist. Resources needs the team lead's go-ahead first, since a
   learning library is out of scope.
+- **Footer socials are a compact icon row** (feedback: the described list was too much on
+  phones). Same on every size, per the mobile parity rule, so nothing is hidden on phones; each
+  icon's accessible name still says what's posted there, and "Say hi →" keeps the nudging arrow.
+- **About header is a photo spot** (`about-hero`, under Page photos) for the ELi team in merch,
+  replacing the sticker board; it shows a PhotoPlaceholder until a photo is saved. Two of the
+  board's stickers stay, peeking over the frame's corners, to keep the page's sticker style.
